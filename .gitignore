@@ -1,0 +1,24 @@
+# Local research workspace (game files, legacy scripts, test builds)
+_legacy/
+.venv/
+
+# Release and test executables
+releases/
+
+# .NET build output
+bin/
+obj/
+artifacts/
+TestResults/
+*.user
+*.suo
+
+# Editors
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+
+# Logs
+*.log
