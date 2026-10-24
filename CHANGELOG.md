@@ -7,6 +7,24 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-10-24
+
+### Added
+
+- A first-time confirmation that explains the Forza FAQ warning before the first
+  install. A short reminder stays at the bottom of the window.
+- A contributor guide (`CONTRIBUTING.md`) that shows how to add a wheel without
+  programming, plus issue templates for new wheels and bug reports.
+
+### Changed
+
+- The window has a new look: a dark theme, the FH6 Wheel Icons logo and app icon, a large
+  status in plain words, and one main button that changes with the situation. The game
+  folder, store, version and backups are shown in a compact **Game** card.
+- The main button sits in the status at the top, so it is always visible. On a wide
+  window the wheel's icons fill a second column.
+- The README now walks players through installing and using the app in three steps.
+
 ## [0.1.0] - 2026-10-24
 
 ### Added

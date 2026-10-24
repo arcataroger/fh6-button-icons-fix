@@ -1,0 +1,274 @@
+/* FH6 Wheel Icons — prototype styles. Colours mirror the planned WPF Theme.xaml. */
+:root {
+  --bg: #15171C;          /* window */
+  --card: #1E2128;        /* cards */
+  --card-hover: #252932;
+  --border: #2E333D;
+  --text: #E8EAED;        /* 14.6:1 on --bg */
+  --text-2: #A3A9B4;      /* 7.0:1 on --card */
+  --accent: #FF6B1A;      /* primary button, ready tone */
+  --accent-hover: #FF8540;
+  --on-accent: #15171C;   /* 6.9:1 on --accent */
+  --green: #3DD68C;
+  --amber: #F5C542;
+  --red: #FF6B6B;
+  --radius: 10px;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: #0B0C0F;
+  color: var(--text);
+  height: 100dvh;
+  display: flex; flex-direction: column;
+}
+
+/* ---------- prototype bar ---------- */
+.proto-bar {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+  padding: 10px 16px;
+  background: #23262E; border-bottom: 1px dashed #4A505C;
+  font-size: 13px; color: #C9CDD4;
+}
+.proto-bar .hint { color: #8C929D; }
+.proto-bar label { display: flex; gap: 6px; align-items: center; }
+.proto-bar select, .proto-bar button {
+  font: inherit; color: inherit; background: #15171C;
+  border: 1px solid #4A505C; border-radius: 6px; padding: 4px 8px;
+}
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; }
+.seg button:first-child { border-radius: 6px 0 0 6px; }
+.seg button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.seg button.on { background: #4A505C; color: #fff; }
+
+.stage { flex: 1; min-height: 0; display: flex; justify-content: center; padding: 12px; }
+
+/* ---------- window frame ---------- */
+.window {
+  position: relative;
+  /* Fills the page, so resizing the browser resizes the app window. */
+  width: 100%; height: 100%; min-width: 0;
+  min-height: 600px;
+  container-type: inline-size; container-name: win;
+  background: var(--bg);
+  border: 1px solid #000; border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.titlebar {
+  height: 32px; display: flex; align-items: center; gap: 8px;
+  padding: 0 12px; font-size: 12px;
+}
+.titlebar.dark { background: #0F1114; color: var(--text-2); }
+.titlebar.light { background: #F3F3F3; color: #222; }
+.tb-icon { width: 16px; height: 16px; }
+.tb-buttons { margin-left: auto; letter-spacing: 2px; }
+
+/* ---------- app ---------- */
+/* Mobile first: one column. The wheel card takes the space that is left (it can shrink),
+   so the icon grid scrolls inside it and the actions stay right below it. */
+.app {
+  padding: 22px 28px 18px; flex: 1; min-height: 0;
+  overflow-y: auto; /* only when even the smallest wheel card does not fit (short phones) */
+  display: grid; gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(220px, 1fr) auto;
+  grid-template-areas: "brand" "status" "game" "wheel" "foot";
+}
+.brand { grid-area: brand; }
+.status { grid-area: status; }
+.game { grid-area: game; }
+.wheel { grid-area: wheel; display: flex; flex-direction: column; overflow: hidden; }
+/* Collapsed: the card is as tall as its strip. Expanded: it fills the space left (at least the
+   label, the selector and one row of icons) and only the icon grid scrolls. */
+.wheel[data-all="false"] { align-self: start; }
+.foot { grid-area: foot; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.card-head .card-label { margin-bottom: 0; }
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo { width: 44px; height: 44px; }
+.brand h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: .2px; }
+.tagline { margin: 2px 0 0; color: var(--text-2); font-size: 13px; }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px;
+}
+.card-label {
+  display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .8px;
+  color: var(--text-2); margin-bottom: 8px; font-weight: 600;
+}
+
+/* status card */
+.status { display: flex; gap: 14px; align-items: flex-start; border-left-width: 4px; }
+.status-dot { width: 14px; height: 14px; border-radius: 50%; margin-top: 6px; flex: none; }
+.status-text { flex: 1; min-width: 0; }
+.status h2 { margin: 0 0 4px; font-size: 19px; font-weight: 600; }
+.status p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.45; }
+.status[data-tone="ready"]     { border-left-color: var(--accent); }
+.status[data-tone="ready"]     .status-dot { background: var(--accent); }
+.status[data-tone="installed"] { border-left-color: var(--green); }
+.status[data-tone="installed"] .status-dot { background: var(--green); }
+.status[data-tone="warning"]   { border-left-color: var(--amber); }
+.status[data-tone="warning"]   .status-dot { background: var(--amber); }
+.status[data-tone="error"]     { border-left-color: var(--red); }
+.status[data-tone="error"]     .status-dot { background: var(--red); }
+.status[data-tone="busy"]      { border-left-color: var(--text-2); }
+.status[data-tone="busy"]      .status-dot { background: var(--text-2); animation: pulse 1s infinite alternate; }
+@keyframes pulse { from { opacity: .3; } to { opacity: 1; } }
+
+.progress { margin-top: 12px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress span { display: block; height: 100%; width: 35%; background: var(--accent); border-radius: 2px; animation: slide 1.1s infinite ease-in-out; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+
+/* wheel card */
+.select { position: relative; }
+.select::after {
+  content: "\25BE"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--text-2); pointer-events: none;
+}
+.select select {
+  width: 100%; appearance: none; font: inherit; font-size: 15px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 9px 34px 9px 12px; cursor: pointer;
+}
+.select select:hover { border-color: #454B57; }
+
+.strip { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.strip img { width: 44px; height: 44px; }
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 10px 6px; margin-top: 12px; padding-right: 4px;
+  /* Keep rows packed at the top when the card is taller than the icons. */
+  align-content: start;
+  min-height: 0; overflow-y: auto; flex: 0 1 auto;
+}
+.wheel[data-all="false"] .grid { display: none; }
+.wheel[data-all="true"] .strip { display: none; }
+
+/* PC: two columns once the window is wide enough. The wheel card fills the right column
+   and always shows every icon, so "See all" is not needed. */
+@container win (min-width: 900px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas:
+      "brand   brand"
+      "status  wheel"
+      "game    wheel"
+      ".       wheel"
+      "foot    foot";
+    column-gap: 18px;
+  }
+  .wheel[data-all] .strip, #see-all { display: none; }
+  .wheel[data-all] .grid { display: grid; flex: 1 1 auto; }
+  .wheel[data-all] { align-self: stretch; }
+}
+.grid figure { margin: 0; text-align: center; }
+.grid img { width: 52px; height: 52px; }
+.grid figcaption { font-size: 11px; color: var(--text-2); margin-top: 2px; line-height: 1.25; }
+.grid figcaption b { color: var(--text); font-weight: 600; }
+.error-text { color: var(--red); font-size: 13px; margin: 10px 0 0; white-space: pre-line; }
+
+/* buttons */
+/* The actions live in the status card, so the next step is always at the top and visible. */
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.actions:not(:has(.btn:not([hidden]))) { display: none; }
+.btn {
+  font: inherit; font-size: 15px; font-weight: 600; border-radius: 8px;
+  padding: 12px 18px; cursor: pointer; border: 1px solid transparent;
+  transition: background .12s, border-color .12s;
+}
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn.secondary { background: transparent; color: var(--text); border-color: #454B57; }
+.btn.secondary:hover:not(:disabled) { background: var(--card-hover); }
+.btn.small { font-size: 13px; padding: 7px 14px; font-weight: 500; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.actions .btn { flex: 1 1 auto; }
+
+.link {
+  font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0;
+  padding: 0; cursor: pointer; text-decoration: none;
+}
+.link:hover { text-decoration: underline; }
+
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* footer */
+.foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.foot-links { display: flex; gap: 18px; align-items: center; }
+.foot-links .link { color: var(--text-2); }
+.foot-links .link:hover { color: var(--text); }
+.version { margin-left: auto; font-size: 12px; color: #7D8490; }
+
+.row { display: flex; gap: 8px; }
+.grow { flex: 1; min-width: 0; }
+.game select { font-size: 13px; }
+.game dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin: 10px 0 0; font-size: 13px; }
+.game dt { color: var(--text-2); }
+.game dd { margin: 0; word-break: break-all; }
+
+.faq-line { margin: 0; font-size: 12px; color: #8C929D; border-top: 1px solid var(--border); padding-top: 10px; }
+.faq-line .link { font-size: 12px; }
+
+/* modal */
+.modal {
+  position: absolute; inset: 32px 0 0; background: rgba(5,6,8,.72);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.modal[hidden] { display: none; }
+.dialog {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 22px; max-width: 440px; box-shadow: 0 16px 40px rgba(0,0,0,.5);
+}
+.dialog h3 { margin: 0 0 10px; font-size: 18px; }
+.dialog p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.dialog-actions .btn { font-size: 14px; padding: 9px 18px; }
+
+.toast {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  background: #2E333D; color: var(--text); font-size: 13px;
+  padding: 8px 14px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.4);
+}
+
+/* ---------- current window (0.1.0) ---------- */
+.window.old { background: #fff; color: #000; font-family: "Segoe UI", sans-serif; font-size: 13px; width: 760px; max-width: 100%; height: auto; min-height: 640px; align-self: flex-start; }
+.old-app { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.old-banner { background: #FFF4CC; border: 1px solid #E0B84A; padding: 10px; margin-bottom: 8px; }
+.old-banner u { color: #0066CC; }
+.old-row { display: flex; gap: 8px; }
+.old-combo { flex: 1; border: 1px solid #ABABAB; padding: 3px 6px; background: linear-gradient(#fff, #E5E5E5); }
+.old-btn { border: 1px solid #ADADAD; background: #E1E1E1; padding: 3px 14px; }
+.old-app small { color: gray; margin-bottom: 8px; }
+.old-grid { border: 1px solid #ccc; height: 300px; overflow-y: auto; display: flex; flex-wrap: wrap; padding: 6px; margin: 6px 0; align-content: flex-start; }
+.old-grid figure { width: 96px; margin: 4px; text-align: center; font-size: 11px; }
+.old-grid img { width: 64px; height: 64px; }
+
+/* themed scrollbars (the WPF ScrollBar style matches this) */
+#win-new * { scrollbar-width: thin; scrollbar-color: #454B57 transparent; }
+#win-new *::-webkit-scrollbar { width: 8px; height: 8px; }
+#win-new *::-webkit-scrollbar-track { background: transparent; }
+#win-new *::-webkit-scrollbar-thumb { background: #3A3F4A; border-radius: 4px; border: 2px solid var(--card); }
+#win-new *::-webkit-scrollbar-thumb:hover { background: #5A616E; }
+.game dd.missing { color: var(--amber); }
+.app { gap: 14px; }
+
+/* Phones: tighter padding, and long paths wrap instead of widening the window. */
+@container win (max-width: 520px) {
+  .app { padding: 16px 14px 14px; }
+  .card { padding: 14px; }
+  .game .row { flex-wrap: wrap; }
+  .game .row .btn { width: 100%; }
+  .game dl { grid-template-columns: 96px minmax(0, 1fr); }
+}
+.select select { min-width: 0; text-overflow: ellipsis; }

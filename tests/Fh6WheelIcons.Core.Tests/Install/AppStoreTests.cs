@@ -35,6 +35,33 @@ public class AppStoreTests : IDisposable
     }
 
     [Fact]
+    public void FaqAcknowledgedOn_IsNullUntilSetAndRoundTrips()
+    {
+        var store = new AppStore(_root);
+        Assert.Null(store.FaqAcknowledgedOn);
+
+        store.FaqAcknowledgedOn = new DateOnly(2026, 10, 24);
+
+        Assert.Equal(new DateOnly(2026, 10, 24), new AppStore(_root).FaqAcknowledgedOn);
+        Assert.Contains("\"faqAcknowledgedOn\": \"2026-10-24\"", File.ReadAllText(Path.Combine(_root, "state.json")));
+    }
+
+    [Fact]
+    public void StateWithoutFaqField_LoadsWithNullAndKeepsInstalls()
+    {
+        var files = string.Join(",", GameFiles.Paths.Select(p => $"\"{p}\": \"ab\""));
+        Directory.CreateDirectory(_root);
+        File.WriteAllText(Path.Combine(_root, "state.json"),
+            "{\"formatVersion\": 1, \"lastGameFolder\": \"D:\\\\X\", \"installs\": {\"K\": {\"version\": \"1.0\", \"backupId\": \"b\", "
+            + "\"original\": {" + files + "}, \"patched\": [], \"written\": [\"ab\"]}}}");
+        var store = new AppStore(_root);
+
+        Assert.Null(store.FaqAcknowledgedOn);
+        Assert.Equal("b", store.Load().Installs["K"].BackupId);
+        Assert.Equal(@"D:\X", store.LastGameFolder);
+    }
+
+    [Fact]
     public void Records_RoundTrip()
     {
         var store = new AppStore(_root);

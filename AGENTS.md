@@ -12,7 +12,9 @@
     in `_legacy/` (local, not tracked).
   - The findings are in `docs/research-notes.md` and the full process is in
     `docs/how-it-works.md`.
-  - Plan 002 built the tool; its Milestone was accepted on 2026-10-24.
+  - Plan 002 built the tool; its Milestone was accepted on 2026-10-24. Plan 003 gave
+    it a visual identity, a user-first README and `CONTRIBUTING.md`; its Milestone was
+    accepted on 2026-10-24 (0.2.0).
   - For development, the environment variable `FH6WI_DATA_DIR` makes the app keep its
     state and backups in another folder instead of `%LOCALAPPDATA%h6-wheel-icons`.
 - Decided stack for the tool: C# / .NET 10 LTS and WPF, published as a self-contained
@@ -330,6 +332,8 @@ The research behind these rules is in `docs/research-notes.md`; the process is i
 | `docs/research-notes.md` | Before touching anything that reads or patches game files, and after every in-game test (record the result). |
 | `docs/profile-format.md` | Before changing profile loading or validation, or adding a wheel profile. |
 | `docs/how-it-works.md` | Before implementing a step of the patch pipeline, and when writing contributor guidance for new wheels. |
+| `CONTRIBUTING.md` | Before changing the contributor workflow, the profile authoring steps or the build commands; keep it in sync with `docs/profile-format.md`. |
+| `docs/product.md` § Visual identity | Before changing the window, colours, logo or user-facing texts. |
 | `plans/` | At the start of a session: the active plan holds the delivery in progress and its Milestone. |
 
 - Read only the sources the task needs. When an approved specialised document is

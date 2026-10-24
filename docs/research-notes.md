@@ -2,7 +2,7 @@
 
 Living log of what we learned about how Forza Horizon 6 draws wheel button prompts, what
 we changed, and what was validated in game. It exists so that no finding is lost; the
-contributor guide and the tool design will be derived from it.
+contributor guide (`CONTRIBUTING.md`) and the tool design are derived from it.
 
 All findings refer to the Microsoft Store / Xbox app build **3.461.691.0** (from
 `Content/appxmanifest.xml`), tested with a Logitech G29 on a pt-BR game install. The
@@ -278,6 +278,7 @@ The clutch axis number has not been recorded yet. The D-pad is POV switch 1.
 | Steam build | Not tested | — |
 | Tool 0.1.0-test-002 on a copy of the original files | ZIP rules, 3 changed XAML entries, 58 Settings triggers (BR + EN), textures decoded within 1.5/255 of the profile PNGs; Apply/Restore round trip byte-identical | 2026-10-24 |
 | Tool 0.1.0-test-002 in game | Validated by the user: Apply, icons in prompts and in the Settings list, Restore | 2026-10-24 |
+| Tool 0.2.0-test-003 | New window only; patch unchanged. Smoke test on the fake install passes; Install and Restore validated by the user in game | 2026-10-24 |
 
 ## Prompt sharpness (accepted limitation)
 

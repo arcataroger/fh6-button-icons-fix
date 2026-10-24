@@ -7,6 +7,10 @@ public sealed class StoreState
 {
     public int FormatVersion { get; set; } = AppStore.FormatVersion;
     public string? LastGameFolder { get; set; }
+
+    /// <summary>The day the player confirmed the Forza Support FAQ warning; null until then.</summary>
+    public DateOnly? FaqAcknowledgedOn { get; set; }
+
     public Dictionary<string, InstallRecord> Installs { get; set; } = [];
 }
 
@@ -64,6 +68,17 @@ public sealed class AppStore
         {
             var state = Load();
             state.LastGameFolder = value;
+            Save(state);
+        }
+    }
+
+    public DateOnly? FaqAcknowledgedOn
+    {
+        get => Load().FaqAcknowledgedOn;
+        set
+        {
+            var state = Load();
+            state.FaqAcknowledgedOn = value;
             Save(state);
         }
     }

@@ -21,9 +21,17 @@ to change this.
 A small Windows tool that patches the game's UI so prompts show the real buttons of the
 player's wheel.
 
-- **Launcher:** one window with a wheel profile selector and two actions:
-  - **Apply icons** builds the patch from the player's own game files and installs it.
-  - **Restore** puts back the original files.
+- **Launcher:** one window with a large status card, a "Your wheel" card with the
+  profile selector and its icons, and one primary action that changes with the state.
+  The action sits inside the status card, so it is always visible at the top. Wide
+  windows show the wheel card in a second column with every icon:
+  - **Install icons** builds the patch from the player's own game files and installs it.
+  - **Restore original game files** puts back the original files.
+
+  A "Game" card is always visible with the game folder and **Browse…**, the store, the
+  game version and the backup folder. A footer holds Help, GitHub, the version and a
+  short line about the Forza FAQ. The first install asks the player to confirm
+  the FAQ warning once.
 - **Status:** the window shows whether the game folder is original, patched (and with
   which profile), or in an unknown state, such as after a game update.
 - **Safety:**
@@ -48,6 +56,19 @@ player's wheel.
   `SHA256SUMS.txt`. No installer and no runtime to install. The exe is not code-signed,
   so Windows SmartScreen warns on first run.
 
+## Visual identity
+
+- **Name:** "FH6 Wheel Icons" for people (window, icon, README). The repository, exe,
+  zip and data folder use `fh6-wheel-icons`.
+- **Colours:** a dark theme with a fixed graphite background that does not follow the
+  system theme, and one orange accent, `#FF6B1A`, on the primary action and the status.
+  No Forza Horizon pink or magenta, and no Forza or manufacturer logos.
+- **Logo and app icon:** a steering wheel outline with a button disc in the accent
+  colour, drawn by the project.
+- **Audience:** a player who is not technical. The window speaks plain English, shows
+  one obvious action, and shows the game it found (folder, store, version) in a compact
+  card.
+
 ## Wheel profiles
 
 A profile describes one wheel model:
@@ -60,8 +81,8 @@ A profile describes one wheel model:
 
 The format is defined in [profile-format.md](profile-format.md). Profiles are folders
 inside `profiles/` next to the exe, so contributors need no code changes, and a new
-profile can be tried without a new release. The contributor guide will explain how to find each
-button's number in the game and how to draw the icons. An AI assistant such as Claude or
+profile can be tried without a new release. [CONTRIBUTING.md](../CONTRIBUTING.md) explains how
+to find each button's number in the game and how to draw the icons. An AI assistant such as Claude or
 Codex can help with both.
 
 ## Planned architecture
@@ -103,8 +124,9 @@ These come from how the game's UI works and are documented in
 
 1. **Plan 002 — the tool.** The .NET solution, the Core patch pipeline, the launcher,
    the profile format, the G29 profile, CI, and the first release (0.1.0).
-2. **Contributor guide.** How to map a wheel and draw its icons, plus issue and PR
-   templates for new wheels.
+2. **Plan 003 — visual identity and user experience.** The dark orange theme, logo and
+   redesigned window for non-technical players, a user-first README, and the
+   contributor guide (`CONTRIBUTING.md`) with issue and PR templates.
 3. **Axis icons** for throttle, brake, clutch and steering, defined per profile.
 4. **Profile builder in the app (idea, not planned).** The player presses each wheel
    button, the app shows its number (read through the Windows game controller API, no
@@ -113,3 +135,4 @@ These come from how the game's UI works and are documented in
    from the install. The result is saved as a normal profile that can also become a
    pull request. To check first: that the Windows button numbers match the game's,
    using the known G29 map.
+5. **Translation** of the window, starting with Portuguese.

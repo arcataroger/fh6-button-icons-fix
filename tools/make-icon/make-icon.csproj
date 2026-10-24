@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Not part of the solution. Regenerates src/Fh6WheelIcons.App/app.ico from Logo.xaml:
+       run "dotnet run" with the project path tools/make-icon from the repository root. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+</Project>

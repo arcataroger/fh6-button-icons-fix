@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FH6 Wheel Icons — prototype</title>
+  <link rel="stylesheet" href="prototipo.css">
+</head>
+<body>
+
+  <!-- Prototype controls: not part of the app -->
+  <aside class="proto-bar" aria-label="Prototype controls">
+    <strong>Prototype</strong>
+    <span class="hint">The window fills the page: resize the browser or use DevTools device mode</span>
+    <div class="seg" role="group" aria-label="Design">
+      <button type="button" data-design="new" class="on">New design</button>
+      <button type="button" data-design="old">Current (0.1.0)</button>
+    </div>
+    <label>Game state
+      <select id="proto-state">
+        <option value="original">Original</option>
+        <option value="patched">Installed (G29)</option>
+        <option value="patched-other">Installed (other wheel)</option>
+        <option value="unknown-nomarks">After a game update</option>
+        <option value="unknown-marks">Changed by another patch</option>
+        <option value="nogame">Game not found</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="proto-fail"> Next action fails</label>
+    <label><input type="checkbox" id="proto-running"> Game is running</label>
+    <button type="button" id="proto-reset">Reset first-run</button>
+  </aside>
+
+  <main class="stage">
+
+    <!-- ===== New design ===== -->
+    <section class="window" id="win-new" aria-label="FH6 Wheel Icons window">
+      <div class="titlebar dark">
+        <svg class="tb-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+        <span>FH6 Wheel Icons</span>
+        <span class="tb-buttons" aria-hidden="true">&#x2013;&#x2003;&#x25A1;&#x2003;&#x2715;</span>
+      </div>
+
+      <div class="app">
+        <header class="brand">
+          <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+          <div>
+            <h1>FH6 Wheel Icons</h1>
+            <p class="tagline">Real wheel buttons in Forza Horizon 6</p>
+          </div>
+        </header>
+
+        <div class="card status" id="status" data-tone="ready">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div class="status-text">
+            <h2 id="status-title">Ready to install</h2>
+            <p id="status-body">…</p>
+            <div class="progress" id="progress" hidden><span></span></div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="primary">Install icons</button>
+              <button type="button" class="btn secondary" id="secondary">Restore original game files</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card game">
+          <span class="card-label">Game</span>
+          <div class="row">
+            <div class="select grow"><select id="install">
+              <option>D:\JOGOS\MICROSOFT\Forza Horizon 6\Content</option>
+            </select></div>
+            <button type="button" class="btn secondary small" id="browse">Browse…</button>
+          </div>
+          <dl>
+            <dt>Store</dt><dd id="d-store">Xbox app</dd>
+            <dt>Game version</dt><dd id="d-version">3.461.691.0</dd>
+            <dt>Backups</dt><dd>%LOCALAPPDATA%\fh6-wheel-icons <a class="link" href="#" data-fake="Opens the folder in Explorer">Open</a></dd>
+          </dl>
+        </div>
+
+        <div class="card wheel" id="wheel" data-all="false">
+          <div class="card-head">
+            <label class="card-label" for="profile">Your wheel</label>
+            <button type="button" class="link" id="see-all">See all 25</button>
+          </div>
+          <div class="select">
+            <select id="profile"></select>
+          </div>
+          <div class="strip" id="strip"></div>
+          <div class="grid" id="grid"></div>
+          <p class="error-text" id="profile-errors" hidden></p>
+        </div>
+
+        <footer class="foot">
+          <div class="foot-links">
+            <a class="link" href="#" data-fake="Opens the README on GitHub">Help</a>
+            <a class="link" href="#" data-fake="Opens the GitHub repository">GitHub</a>
+            <span class="version">v0.2.0</span>
+          </div>
+
+          <p class="faq-line">This tool modifies game files, which the
+            <a class="link" href="#" data-fake="Opens the Forza Support FAQ">Forza Support FAQ</a> does not allow.</p>
+        </footer>
+      </div>
+
+      <div class="modal" id="modal" hidden>
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <h3 id="modal-title"></h3>
+          <p id="modal-body"></p>
+          <div class="dialog-actions">
+            <button type="button" class="btn secondary" id="modal-cancel">Cancel</button>
+            <button type="button" class="btn primary" id="modal-ok">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" hidden></div>
+    </section>
+
+    <!-- ===== Current window (0.1.0), for comparison ===== -->
+    <section class="window old" id="win-old" hidden aria-label="Current window">
+      <div class="titlebar light">
+        <span>fh6-wheel-icons</span>
+        <span class="tb-buttons" aria-hidden="true">&#x2013;&#x2003;&#x25A1;&#x2003;&#x2715;</span>
+      </div>
+      <div class="old-app">
+        <div class="old-banner">fh6-wheel-icons modifies Forza Horizon 6 UI files on your
+          computer. The <u>Forza Support FAQ</u> states that modifying game files is not
+          allowed. Use it at your own risk.</div>
+        <b>Game folder</b>
+        <div class="old-row"><div class="old-combo">D:\JOGOS\MICROSOFT\Forza Horizon 6\Content</div><div class="old-btn">Browse…</div></div>
+        <small>Store: Xbox app · Version 3.461.691.0</small>
+        <b>Wheel profile</b>
+        <div class="old-combo">Logitech G29 (logitech-g29)</div>
+        <div class="old-grid" id="old-grid"></div>
+        <b>Status: The game files are original.</b>
+        <div class="old-row"><div class="old-btn">Apply icons</div><div class="old-btn">Restore</div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Logo: steering wheel with an accent button disc -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Same drawing as src/Fh6WheelIcons.App/Logo.xaml: rim, spokes, orange hub disc. -->
+      <g id="logo">
+        <circle cx="32" cy="32" r="25" fill="none" stroke="#F2F4F8" stroke-width="7"/>
+        <path d="M10 34 L54 34 M32 34 L32 56" fill="none" stroke="#F2F4F8" stroke-width="7"/>
+        <circle cx="32" cy="32" r="13" fill="#15171C"/>
+        <circle cx="32" cy="32" r="10" fill="#FF6B1A"/>
+      </g>
+    </defs>
+  </svg>
+
+  <script src="prototipo.js"></script>
+</body>
+</html>

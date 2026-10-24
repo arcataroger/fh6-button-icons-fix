@@ -1,0 +1,44 @@
+name: Bug report
+description: Something does not work or looks wrong.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Shown at the bottom of the window.
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: game-version
+    attributes:
+      label: Game version
+      description: Shown in the Game card of the app.
+      placeholder: 3.461.691.0
+  - type: dropdown
+    id: store
+    attributes:
+      label: Where did you get Forza Horizon 6?
+      options:
+        - Xbox app / Microsoft Store
+        - Steam
+    validations:
+      required: true
+  - type: input
+    id: wheel
+    attributes:
+      label: Wheel and profile
+      placeholder: Logitech G29, "Logitech G29" profile
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: A screenshot of the app window and, if it is about the game, of the game.
