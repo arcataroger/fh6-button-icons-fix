@@ -1,8 +1,9 @@
 # 001 — Project foundation
 
-- Status: In progress
+- Status: Completed
 - Priority: High
 - Created on: 2026-10-24
+- Completed on: 2026-10-24
 
 ## Goal
 
@@ -140,6 +141,12 @@ Results:
 
 - [x] README, AGENTS.md and docs reviewed and accepted.
 - [x] First commit authorized (proposed message: `chore: set up project foundation`).
-- [ ] Session closed, VS Code closed, folder renamed from `forza6-g29-icons` to
+- [x] Session closed, VS Code closed, folder renamed from `forza6-g29-icons` to
   `fh6-wheel-icons`, and the project reopened. A new session confirms it reads
   `AGENTS.md` and this plan.
+
+Results:
+
+- Folder renamed to `fh6-wheel-icons`. A new session read `AGENTS.md` and this plan.
+- `.venv` still works under the new path (Pillow and texture2ddecoder import).
+- Accepted by the user on 2026-10-24.

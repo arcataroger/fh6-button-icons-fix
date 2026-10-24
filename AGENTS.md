@@ -7,14 +7,17 @@
   more wheels as profiles through pull requests; the Logitech G29 is the first profile.
 - The product is a simple launcher: pick a wheel profile, then **Apply icons** or
   **Restore**. Scope, planned architecture and limitations are in `docs/product.md`.
-- **Current state: the tool does not exist yet.**
+- **Current state: the tool is implemented but not released.**
   - The G29 patch was researched and validated by hand with Python scripts, which live
     in `_legacy/` (local, not tracked).
   - The findings are in `docs/research-notes.md` and the full process is in
     `docs/how-it-works.md`.
-  - Plan 002 builds the tool.
+  - Plan 002 built the tool; its Milestone was accepted on 2026-10-24.
+  - For development, the environment variable `FH6WI_DATA_DIR` makes the app keep its
+    state and backups in another folder instead of `%LOCALAPPDATA%h6-wheel-icons`.
 - Decided stack for the tool: C# / .NET 10 LTS and WPF, published as a self-contained
-  single-file exe. The solution has a Core library, the WPF app, a CLI and xUnit tests.
+  single-file exe. The solution has a Core library, the WPF app and xUnit tests. There is
+  no CLI (decided in plan 002).
   The user prefers Windows-native technology over Python.
 - Do not treat as implemented anything that is only in plans, docs or the README roadmap.
 - The local project folder was called `forza6-g29-icons` until the Milestone of plan
@@ -29,7 +32,14 @@
 
 ## Environment and commands
 
-- There is no .NET solution yet. Commands are added here by plan 002.
+- The solution is `fh6-wheel-icons.slnx`: `src/Fh6WheelIcons.Core`,
+  `src/Fh6WheelIcons.App` (WPF, exe `fh6-wheel-icons`) and
+  `tests/Fh6WheelIcons.Core.Tests` (xUnit). The version is in `Directory.Build.props`.
+- Build: `dotnet build -c Release` (warnings are errors).
+- Test: `dotnet test -c Release`.
+- Publish the exe:
+  `dotnet publish src/Fh6WheelIcons.App -p:PublishProfile=win-x64 -o <folder>`. For a
+  test build, add `-p:Version=<version>-test-<plan>`.
 - Legacy tools are local only and used for reference and in-game tests:
   - Build scripts in `_legacy/work/*.py` run with `.venv\Scripts\python`, which has
     Pillow, texture2ddecoder, pytest and ruff. `.venv` was created under the old folder
@@ -193,10 +203,10 @@ The research behind these rules is in `docs/research-notes.md`; the process is i
 ## Architecture and contracts
 
 - Keep the game-file logic (reading, patching, verifying, installing, restoring) in the
-  Core library, testable without the game. The WPF app and the CLI are thin front ends
-  over Core.
+  Core library, testable without the game. The WPF app is a thin front end over Core.
 - Wheel profiles are data contributed by the community and must not require code
-  changes to add a wheel. The profile format is defined in plan 002.
+  changes to add a wheel. The profile format is a public contract, documented in
+  `docs/profile-format.md`; breaking it needs a new `formatVersion`.
 - Do not add parallel features, replace the architecture or rewrite whole modules when a
   limited change solves the task.
 
@@ -297,7 +307,8 @@ The research behind these rules is in `docs/research-notes.md`; the process is i
   `git push origin vX.Y.Z`. Published tags are never moved, deleted or reused; a mistake
   in a published version is fixed in a new version.
 - Build the release executable from the tagged commit with a clean working tree. Copy it
-  to `releases/` (ignored by git) under the asset name defined by plan 002.
+  to `releases/` (ignored by git) as `fh6-wheel-icons-X.Y.Z-win-x64.zip`, with the exe
+  and the `profiles/` folder.
 - Attach the executable and `SHA256SUMS.txt`, one `<sha256>  <file>` line per asset
   (`sha256sum` format).
 - Release title: `fh6-wheel-icons X.Y.Z`.
@@ -317,6 +328,7 @@ The research behind these rules is in `docs/research-notes.md`; the process is i
 | --- | --- |
 | `docs/product.md` | Before changing scope, architecture, profiles or the launcher flow; update it when a delivery changes features, modules or dependencies. |
 | `docs/research-notes.md` | Before touching anything that reads or patches game files, and after every in-game test (record the result). |
+| `docs/profile-format.md` | Before changing profile loading or validation, or adding a wheel profile. |
 | `docs/how-it-works.md` | Before implementing a step of the patch pipeline, and when writing contributor guidance for new wheels. |
 | `plans/` | At the start of a session: the active plan holds the delivery in progress and its Milestone. |
 

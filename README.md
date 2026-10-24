@@ -22,8 +22,8 @@ fh6-wheel-icons patches the game's UI so prompts show the actual buttons of your
 ✕, ○, L1, the shifter gears, and so on. Each wheel is a profile contributed by the
 community, starting with the Logitech G29.
 
-> **Status: in development.** There is no release yet. The G29 patch has been built and
-> validated in game by hand; the tool that applies it for you is being built. See the
+> **Status: in development.** There is no release yet. The G29 patch has been validated
+> in game by hand, and the first test build of the tool is being checked. See the
 > [roadmap](#roadmap).
 
 ## Features
@@ -52,15 +52,16 @@ Your wheel is not here? See [Add your wheel](#add-your-wheel).
 
 ## Installation
 
-There is no release yet. When there is, it will be a single `.exe`: no installer and no
-runtime to install.
+There is no release yet. When there is, it will be a zip with `fh6-wheel-icons.exe` and
+the `profiles` folder. Extract both to the same folder: no installer and no runtime to
+install.
 
 Requires Windows 10 or 11, 64-bit, and Forza Horizon 6 from the Microsoft Store / Xbox
 app or Steam.
 
 The executable will not be digitally signed, so Windows SmartScreen will warn when you
 run it: use **More info** › **Run anyway**. To check the download, compare the output of
-`Get-FileHash .\<file>.exe` (PowerShell) with the release's `SHA256SUMS.txt`.
+`Get-FileHash .\<file>.zip` (PowerShell) with the release's `SHA256SUMS.txt`.
 
 ## How to use
 
@@ -105,7 +106,7 @@ arrives with the profile format. Until then:
 
 ## Roadmap
 
-- **First release (0.1.0):** the launcher, the CLI, the profile format and the G29
+- **First release (0.1.0):** the launcher, the profile format and the G29
   profile.
 - **Contributor guide** and issue and PR templates for new wheels.
 - **Axis icons** for throttle, brake, clutch and steering.

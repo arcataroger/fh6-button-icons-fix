@@ -1,0 +1,76 @@
+<Window x:Class="Fh6WheelIcons.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="fh6-wheel-icons" Width="760" Height="640" MinWidth="560" MinHeight="480"
+        FontSize="13">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#FFF4CC" BorderBrush="#E0B84A" BorderThickness="1" Padding="10" Margin="0,0,0,12">
+            <TextBlock TextWrapping="Wrap">
+                fh6-wheel-icons modifies Forza Horizon 6 UI files on your computer. The
+                <Hyperlink NavigateUri="https://support.forzamotorsport.net/" RequestNavigate="OnFaqNavigate">Forza Support FAQ</Hyperlink>
+                states that modifying game files is not allowed. Use it at your own risk.
+            </TextBlock>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock Text="Game folder" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="InstallBox" DisplayMemberPath="ContentPath" SelectionChanged="OnInstallChanged" />
+                <Button x:Name="BrowseButton" Grid.Column="1" Content="Browse…" Padding="14,2" Margin="8,0,0,0" Click="OnBrowse" />
+            </Grid>
+            <TextBlock x:Name="InstallInfo" Foreground="Gray" TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="Wheel profile" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <ComboBox x:Name="ProfileBox" DisplayMemberPath="Display" SelectionChanged="OnProfileChanged" />
+            <TextBlock x:Name="ProfileInfo" Foreground="Gray" TextWrapping="Wrap" Margin="0,4,0,0" />
+            <TextBlock x:Name="ProfileErrors" Foreground="Red" TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" BorderBrush="#CCCCCC" BorderThickness="1" Margin="0,0,0,10">
+            <ItemsControl x:Name="PreviewList">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Margin="6" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Width="96" Margin="4">
+                            <Image Source="{Binding Image}" Width="64" Height="64" />
+                            <TextBlock Text="{Binding Caption}" FontSize="11" TextAlignment="Center" TextWrapping="Wrap" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock x:Name="StatusText" Grid.Row="4" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,10" />
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,0,0,8">
+            <Button x:Name="ApplyButton" Content="Apply icons" Padding="16,6" Margin="0,0,8,0" Click="OnApply" />
+            <Button x:Name="RestoreButton" Content="Restore" Padding="16,6" Margin="0,0,8,0" Click="OnRestore" />
+            <Button x:Name="AdoptButton" Content="Use current files as originals" Padding="16,6" Visibility="Collapsed" Click="OnAdopt" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="6">
+            <TextBlock x:Name="ProgressText" FontSize="11" Foreground="Gray" MinHeight="16" />
+            <ProgressBar x:Name="Busy" IsIndeterminate="True" Height="6" Visibility="Hidden" />
+        </StackPanel>
+    </Grid>
+</Window>

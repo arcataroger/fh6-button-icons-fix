@@ -1,0 +1,14 @@
+<Project>
+
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <LangVersion>latest</LangVersion>
+    <Authors>Gabriel de Marins</Authors>
+    <Product>fh6-wheel-icons</Product>
+    <Copyright>Copyright (c) Gabriel de Marins</Copyright>
+  </PropertyGroup>
+
+</Project>

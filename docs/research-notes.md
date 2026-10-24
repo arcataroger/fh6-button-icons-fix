@@ -39,6 +39,22 @@ Changed entries inside `media/UI.zip`:
 The other 452 entries of `UI.zip` stay byte-identical. `forzahorizon6.exe` cannot be read
 (permission denied), so all research was done on the data files.
 
+## Install detection
+
+Findings from 2026-10-24, used by the tool's game detection.
+
+- **Xbox app:** each drive with an Xbox games folder has a hidden `<drive>\.GamingRoot`
+  file: the ASCII magic `RGBX`, a `u32` count, then that many NUL-terminated UTF-16LE
+  folder paths relative to the drive root. Here: `D:\.GamingRoot` holds one path,
+  `JOGOS\MICROSOFT`. Each game is a subfolder (`Forza Horizon 6`) with a `Content`
+  folder that holds `forzahorizon6.exe` and `media\`.
+- **Version:** `Content\appxmanifest.xml`, `Identity` element: `Name="Microsoft.ForteBaseGame"`,
+  `Version="3.461.691.0"`. `MicrosoftGame.Config` has the same version. The exe has no
+  readable version information.
+- **Steam** (untested, no Steam copy here): libraries are listed as `"path"` values in
+  `<Steam>\steamapps\libraryfolders.vdf`; games are in `<library>\steamapps\common\<folder>`.
+  The Steam folder name and whether it has `appxmanifest.xml` are unknown.
+
 ## How prompts are drawn
 
 ### Gameplay and menu prompts
@@ -53,6 +69,9 @@ Our patch adds to that style:
 - One `MultiDataTrigger` per button and size: `InputDeviceType == RawGameController`
   **and** `RawControllerForegroundText == N` → `ImageSource = {StaticResource
   G29_All_Button{N}}` (and `_Large` for the large layout).
+- The device condition compares `InputDeviceType` with
+  `{x:Static local:XAMLInputDeviceType.RawGameController}`. The `_Large` trigger also
+  requires `UseLargeIcon == True`.
 - A nested style on the number text block that sets its colour to `#00000000`
   (transparent) for the same buttons, so only the icon is visible.
 
@@ -104,6 +123,42 @@ Our patch adds:
 
 Only **Device 1** is matched on purpose. A button on another device, such as separate
 pedals or a shifter, would otherwise show a G29 icon that does not belong to it.
+
+## String tables
+
+Findings from 2026-10-24, used to build the Settings list texts for every installed
+language.
+
+- Each language is `media/stripped/stringtables/<LANG>.zip` (24 codes: `BR`, `CHS`,
+  `CHT`, `CZ`, `DE`, `DK`, `EL`, `EN`, `ES`, `FI`, `FR`, `GB`, `HU`, `IT`, `JP`, `KO`,
+  `MX`, `NL`, `NO`, `PL`, `PT`, `RU`, `SV`, `TR`).
+- Only installed languages have content. On the test install only `BR.zip` and `EN.zip`
+  have data; the other 22 are 0-byte files.
+- The texts of the Settings list are in `InputUINames.str`, a binary file with this
+  layout (little-endian):
+
+  | Offset | Content |
+  |---|---|
+  | 0 | `u16` name length, then the table name (`InputUINames`), NUL-padded |
+  | 130 | `u16` version (`2`), `u32` 140, `u32` end of the values section, two `u32` sizes, `u32` count |
+  | 152 | `count` × (`u32` hash, `u32` offset), then NUL-terminated UTF-8 strings; offsets are relative to the end of the pair table |
+  | end of values | `u32`, `u32`, `u32` count, then a key-names table with the same hashes and the same layout |
+
+- Matching hashes between the two tables gives key name → localised text. Keys used for
+  the Settings list:
+
+  | Key | EN | pt-BR |
+  |---|---|---|
+  | `IDS_Device` | `Device {0}: {1}` | `Dispositivo {0}: {1}` |
+  | `IDS_InputTypeButton` | `Button {0}` | `Botão {0}` |
+  | `IDS_InputTypeSwitch` | `Switch {0} {1}` | `Trocar {0} {1}` |
+  | `IDS_Up` / `IDS_InputDirection_Forward` | `Up` | `Para Cima` |
+  | `IDS_Down` / `IDS_InputDirection_Backward` | `Down` | `Para Baixo` |
+  | `IDS_Left` / `IDS_InputDirection_Left` | `Left` | `Esquerda` |
+  | `IDS_Right` / `IDS_InputDirection_Right` | `Right` | `Direita` |
+
+  Which of the two direction keys the switch text uses is unknown. Their texts are the
+  same in EN and pt-BR, so the tool generates both and removes duplicates.
 
 ## ForzaUI engine facts (verified)
 
@@ -166,6 +221,12 @@ is unknown; the fold sidesteps it.
     `dcfdec10244e02cf5037fba089c55fb7e1326b1c8181742d77d15fa5cb5eef06`).
   - The result is written into the header of `Wheel_Controller_1.swatchbin`, used as a
     template.
+  - No colour conversion happens. Decoding `Medium/Wheel_Controller_2` from the
+    validated build gives the same RGBA as the source PNG (disc `30,30,35,255`), with
+    transparent corners `0,0,0,0`.
+- The tool reads the texture sizes from each original archive. The normal-resolution
+  `Data_Bound` archive uses 25 px (root) and 50 px (`Medium/`); the legacy builds used
+  50/100 px in both archives. The HiRes archive is 50/100 px in both cases.
 - Original slots: `Wheel_Controller_1`–`16` and `Raw_Controller_Button_Background`, each
   in a root and a `Medium/` variant (34 entries). We add slots 17–25 (52 entries).
 
@@ -213,7 +274,10 @@ The clutch axis number has not been recorded yet. The D-pad is POV switch 1.
 | Settings → Controls → Wheel, buttons 1–25 | Validated | 2026-10-24 |
 | Settings → Controls → Wheel, D-pad | Installed (revision 5) | 2026-10-24 |
 | English game language | Strings added, not tested in game | — |
+| Other languages | Generated from the string tables by the tool (plan 002), not tested | — |
 | Steam build | Not tested | — |
+| Tool 0.1.0-test-002 on a copy of the original files | ZIP rules, 3 changed XAML entries, 58 Settings triggers (BR + EN), textures decoded within 1.5/255 of the profile PNGs; Apply/Restore round trip byte-identical | 2026-10-24 |
+| Tool 0.1.0-test-002 in game | Validated by the user: Apply, icons in prompts and in the Settings list, Restore | 2026-10-24 |
 
 ## Prompt sharpness (accepted limitation)
 
@@ -272,6 +336,12 @@ How we got there:
     textures.
     - Result: the edge is smoothest, but still slightly irregular. Accepted, and kept
       installed.
+  - **Tool build (2026-10-24, `0.1.0-test-002`).** Same art and sizes as the no-ring
+    test, but resized with premultiplied-alpha Lanczos-3 and encoded with BCnEncoder.NET
+    instead of `texconv.exe`.
+    - Result: the user reports the small prompts look smoother, and the rough edge
+      seems to be gone. Which of the two changes caused it has not been isolated. The
+      limitation stays documented until it is confirmed over more play.
 
 ## Open issues
 

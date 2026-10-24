@@ -122,12 +122,16 @@ For each icon and each target size:
    `Medium/Wheel_Controller_1.swatchbin` from the same archive.
 2. Resize the PNG into the template's width and height, keeping the aspect ratio
    ("contain").
-3. Encode it to BC7 with Microsoft's `texconv.exe` (DirectXTex, May 2026 release).
+   Resize with premultiplied alpha (Lanczos) so transparent edges do not turn dark.
+3. Encode it to BC7 (one mip level). Encode the pixels as they are: straight alpha, no
+   colour-space conversion. A texture decoded from the validated build matches its
+   source PNG exactly.
 4. Write the new payload into a copy of the template header.
 
-The legacy scripts use `replace_payload()` from
+The legacy scripts used Microsoft's `texconv.exe` (DirectXTex, May 2026 release) and
+`replace_payload()` from
 [forza-horizon-icon-tools](https://github.com/sfthiago/forza-horizon-icon-tools)
-(MIT) for steps 2–4.
+(MIT) for steps 2–4. The tool uses BCnEncoder.NET instead.
 
 Sizes per archive:
 
@@ -168,13 +172,13 @@ The engine accepts other sizes, but bigger textures did not look better.
 ### G2. Swap the prompt image (`Resources/Anthem/Global_DefaultStyles.xaml`)
 
 In the style `A_Style_ControllerButtonControl_ControllerInputIcon`, add triggers before
-`</Style.Triggers>`. The trigger below is for button 3, small layout; the large layout
-uses the `_Large` resource.
+`</Style.Triggers>`. The trigger below is for button 3, small layout. The large layout
+adds a third condition, `UseLargeIcon` equal to `True`, and uses the `_Large` resource.
 
 ```xml
 <MultiDataTrigger>
   <MultiDataTrigger.Conditions>
-    <Condition Binding="{Binding InputDeviceType, RelativeSource={RelativeSource AncestorType=local:ControllerButtonControl}}" Value="RawGameController" />
+    <Condition Binding="{Binding InputDeviceType, RelativeSource={RelativeSource AncestorType=local:ControllerButtonControl}}" Value="{x:Static local:XAMLInputDeviceType.RawGameController}" />
     <Condition Binding="{Binding RawControllerForegroundText, RelativeSource={RelativeSource AncestorType=local:ControllerButtonControl}}" Value="3" />
   </MultiDataTrigger.Conditions>
   <Setter Property="ImageSource" Value="{StaticResource G29_All_Button3}" />
@@ -207,10 +211,14 @@ The row template is `<DataTemplate DataType="{x:Type local:CPInputCommand}">`.
    </local:StringSubstitutionConverter>
    ```
 
-3. Before `</DataTemplate.Triggers>`, add one trigger per text to replace. Use both
-   languages: `Dispositivo 1: Botao N` and `Device 1: Button N` for buttons, and
-   `Dispositivo 1: Trocar 1 Para Cima` and `Device 1: Switch 1 Up` (and so on) for the
-   D-pad, which uses the game's `A_BitmapImage_ControllerButton_DPadUp_Large` icons.
+3. Before `</DataTemplate.Triggers>`, add one trigger per text to replace, for every
+   installed game language: `Dispositivo 1: Botao N` and `Device 1: Button N` for
+   buttons, and `Dispositivo 1: Trocar 1 Para Cima` and `Device 1: Switch 1 Up` (and so
+   on) for the D-pad, which uses the game's `A_BitmapImage_ControllerButton_DPadUp_Large`
+   icons. Build the texts from the game's string tables (see
+   [research-notes.md](research-notes.md#string-tables)) and fold them with the same
+   converter. The tool writes one pair of substitutions per non-ASCII character in the
+   generated texts, all the two-character (UTF-8 read as Latin-1) forms first.
 
    ```xml
    <MultiDataTrigger>
