@@ -24,8 +24,9 @@ FH6 Button Icons Fix replaces those numbers with your wheel's real buttons: ✕,
 shifter gears, and so on. The icons show up in races, in menus and in
 **Settings → Controls → Wheel**.
 
-> **Status:** the first release is being prepared. Until it is out, the Download link
-> has nothing to download.
+<p align="center">
+  <img src="docs/images/in-game-controls.png" width="640" alt="Settings, Controls, Wheel in Forza Horizon 6 with a Logitech G29: every action shows the wheel's real button, such as triangle, L1, R1 and square">
+</p>
 
 ## Supported wheels
 
