@@ -4,7 +4,7 @@
 
 # FH6 Button Icons Fix
 
-**See your wheel's real buttons in Forza Horizon 6, not "Button 3".**
+**See your wheel's real buttons in Forza Horizon 6, not "Button 3". Works with any wheel.**
 
 [![Release](https://img.shields.io/github/v/release/marinsgabriel1997/fh6-button-icons-fix?label=release)](https://github.com/marinsgabriel1997/fh6-button-icons-fix/releases/latest)
 [![License](https://img.shields.io/github/license/marinsgabriel1997/fh6-button-icons-fix?label=license)](LICENSE)
@@ -30,17 +30,19 @@ shifter gears, and so on. The icons show up in races, in menus and in
 
 ## Supported wheels
 
+**Any wheel that shows numbers in the game works.** Some wheels come with a
+ready-made mapping. For any other wheel, map it yourself in a few minutes: click
+**Create profile** and press each button the app asks for. No programming is needed.
+See [Map your wheel](#map-your-wheel).
+
+Ready-made mappings:
+
 | Wheel | Status |
 | --- | --- |
 | Logitech G29 (PC, PS4, PS5) | All 25 buttons and the D-pad, tested in game |
 
-The app lists the wheels that are already mapped. When it sees your wheel connected,
-it selects it for you and tells you whether it is mapped. Every wheel on the game's
-official list can be mapped.
-
-Your wheel is not mapped yet? Map it yourself in a few minutes: click
-**Create profile** and press each button the app asks for. No programming is needed.
-See [Map your wheel](#map-your-wheel).
+When the app sees your wheel connected, it selects it for you and tells you whether a
+mapping exists. Shared mappings are added to the next version for everyone.
 
 ## Install
 

@@ -1,8 +1,8 @@
 # Product
 
 This document guides the scope of `fh6-button-icons-fix`. It describes the intended product.
-The first version is implemented in plan 002 and has not been released yet. The patch it
-applies is described in [research-notes.md](research-notes.md) and
+The first public release is 0.3.0. The patch it applies is described in
+[research-notes.md](research-notes.md) and
 [how-it-works.md](how-it-works.md).
 
 ## Problem
@@ -112,11 +112,12 @@ player's wheel.
 
 - **Name:** "FH6 Button Icons Fix" for people (window, icon, README). The repository,
   exe, zip and data folder use `fh6-button-icons-fix`.
-  - The Nexus Mods title is "Button Icons Fix – Wheels & Controllers". The game is
-    already the context there, so the title has no "FH6".
+  - The Nexus Mods title is "Button Icons Fix – Racing Wheels". The game is already the
+    context there, so the title has no "FH6".
   - Until plan 004 the project was `fh6-wheel-icons` ("FH6 Wheel Icons"). It was
-    renamed because it will cover controllers too, with racing wheels as its focus. The
-    app moves an old `%LOCALAPPDATA%\fh6-wheel-icons` data folder to the new name on
+    renamed while gamepads were being considered; they were dropped on 2026-11-07 (see
+    Out of scope) and the name stays. The app moves an old
+    `%LOCALAPPDATA%\fh6-wheel-icons` data folder to the new name on
     first start.
 - **Colours:** a dark theme with a fixed graphite background that does not follow the
   system theme, and one orange accent, `#FF6B1A`, on the primary action and the status.
@@ -182,6 +183,12 @@ These come from how the game's UI works and are documented in
 - Changing anything other than the button prompt icons: no gameplay, controls or
   force-feedback changes.
 - Platforms other than Windows; consoles are not supported.
+- Gamepads (decided on 2026-11-07). Xbox pads, and generic pads in X-input mode, already
+  show the game's Xbox prompts. A PlayStation pad either never reaches the game (a
+  wired DualSense is not exposed to Windows.Gaming.Input) or reaches it as an Xbox pad
+  through a converter such as DS4Windows, a case existing gamepad-glyph mods cover. The
+  evidence is in
+  [research-notes.md](research-notes.md#native-prompt-art-and-device-recognition).
 
 ## Roadmap
 
@@ -197,15 +204,6 @@ These come from how the game's UI works and are documented in
    prompt (0.3.0).
    - Next: GitHub Actions that turn a mapping issue into a pull request and count the
      votes. Until then, `confirmations` is maintained by hand.
-
-5. **Controller icons (idea, not planned).** It comes after the wheel work, which stays
-   the focus.
-   - Controllers the game treats as raw controllers already show numbers and use the
-     wheel path and profiles.
-   - Controllers the game treats as Xbox pads would get PlayStation- or Xbox-style
-     variants. This would replace the two `ControllerIcons.zip` archives too, so it
-     changes the "only three game files" contract, and it needs the project's own art.
-   - The context is in [research-notes.md](research-notes.md#native-prompt-art-and-device-recognition).
 
 The window stays in English only; translating it is not planned. The patch covers
 every installed game language on its own (see Languages above).

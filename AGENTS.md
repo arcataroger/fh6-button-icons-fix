@@ -7,7 +7,8 @@
   more wheels as profiles through pull requests; the Logitech G29 is the first profile.
 - The product is a simple launcher: pick a wheel profile, then **Apply icons** or
   **Restore**. Scope, planned architecture and limitations are in `docs/product.md`.
-- **Current state: the tool is implemented but not released.**
+- **Current state: 0.3.0 is the first public release.** The project covers racing
+  wheels only; gamepads are out of scope (decided on 2026-11-07, see `docs/product.md`).
   - The G29 patch was researched and validated by hand with Python scripts, which live
     in `_legacy/` (local, not tracked).
   - The findings are in `docs/research-notes.md` and the full process is in
@@ -17,7 +18,7 @@
     accepted on 2026-10-24 (0.2.0).
   - Plan 004 renamed the project, added the profile builder, the wheel catalog, the
     built-in symbols and a diagnostic log (`logs\app.log` in the data folder); its
-    Milestone was accepted on 2026-11-07 (0.3.0, not committed yet).
+    Milestone was accepted on 2026-11-07 (0.3.0, tagged `v0.3.0`).
   - For development, the environment variable `FH6BIF_DATA_DIR` makes the app keep its
     state and backups in another folder instead of `%LOCALAPPDATA%\fh6-button-icons-fix`.
 - Decided stack for the tool: C# / .NET 10 LTS and WPF, published as a self-contained
@@ -340,6 +341,8 @@ The research behind these rules is in `docs/research-notes.md`; the process is i
   (`sha256sum` format).
 - Release title: `fh6-button-icons-fix X.Y.Z`.
   - Notes: the content of the `## [X.Y.Z]` section of `CHANGELOG.md` without its heading.
+    The first public release (0.3.0) was the exception: its notes introduced the tool,
+    because its changelog compared it with versions nobody had downloaded.
   - When there is a previous tag, follow it with
     `**Changes:** https://github.com/marinsgabriel1997/fh6-button-icons-fix/compare/vPREVIOUS...vX.Y.Z`.
 - Create the release as a draft

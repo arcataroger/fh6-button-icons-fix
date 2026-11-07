@@ -427,6 +427,33 @@ The full report is local, in `_legacy/research/`.
     copying a `media` folder over the game. Its assets need the author's permission to
     reuse.
   - Every wheel reported in FH5 and FH6 shows numbers, Xbox-licensed ones included.
+  - **A DualSense without a converter does not work in the game** (in-game test,
+    2026-11-07, Microsoft Store version, PS5 controller over USB, no DS4Windows or Steam
+    Input, G29 also connected). The game ignores its input, so it never shows numbers or
+    prompts.
+    - Windows lists it as an HID game controller (`VID_054C&PID_0CE6`, interface
+      `MI_03`); no HidHide, ViGEm or remapper was installed or running.
+    - The legacy joystick API (winmm, the DirectInput view) sees it: 15 buttons.
+    - `Windows.Gaming.Input.RawGameController.RawGameControllers` does **not** list it;
+      it only lists the G29 (25 buttons, 4 axes, 1 switch). The UI's
+      `InputDeviceType.RawGameController` suggests the game reads devices through that
+      API, which would explain why the game never sees the pad.
+    - With the G29 disconnected and only the DualSense plugged in, WGI lists no
+      `Gamepad` and no `RawGameController`, while winmm still sees the pad. The G29 is
+      not the cause: Windows itself does not expose a wired DualSense to WGI on this PC.
+      Why is not confirmed (no official source found). Bluetooth was not tested.
+    - Web research (2026-11-07) found no source that explains the exclusion. A 2020
+      Microsoft Q&A answer says a DualShock 4 did appear as a `RawGameController` then,
+      so the behaviour may have changed or may differ for the DualSense.
+  - **Hypothesis, unconfirmed:** the game shows Xbox glyphs for devices WGI exposes as
+    `Gamepad` (Xbox 360 `xusb` or Xbox One GIP drivers; generic pads in X-input mode
+    present themselves as an Xbox 360 pad) and numbers for devices it only sees as
+    `RawGameController`. Converters (DS4Windows, DualSenseX, x360ce and Steam Input)
+    all create a virtual Xbox pad through ViGEmBus or Steam; none exposes a pad as a raw
+    controller. A virtual generic HID joystick such as vJoy might reach WGI as a raw
+    controller; untested.
+  - A PlayStation pad is only usable through a converter that makes it an Xbox pad,
+    which gets Xbox glyphs; that case is the gamepad-glyph mod's, not this tool's.
   - Steam Input ignores wheels.
   - Virtual-pad tools (x360ce, ViGEmBus + HidHide) would give Xbox glyphs at the cost of
     wheel features. ViGEmBus was archived in 2023.
