@@ -5,7 +5,39 @@ All notable changes to this project are recorded in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.0] - 2026-11-07
+
+### Added
+
+- **Create profile:** map a wheel yourself in a few steps by pressing each button the
+  app asks for. The new profile works right away. You can then send it to the developer
+  as a pre-filled GitHub issue, or copy it, and the screen shows exactly what is sent.
+- The wheel list shows your connected wheel at the top, then the mapped wheels. Your
+  connected wheel is selected for you; if nobody has mapped it yet, the app says so and
+  offers to create its profile. **Create profile** has its own card and always maps the
+  wheel connected to the PC, in the same window.
+- Profiles you made on your PC can be deleted from the wheel card. The profiles that
+  come with the app stay.
+- The wheel lists scroll smoothly.
+- Each mapping shows who made it, how many players confirmed it and the game version
+  it was made on. A wheel can have several mappings, each listed in the wheel list with
+  who made it.
+- After installing, the app asks whether the icons match your wheel's buttons. Your
+  answer opens the mapping's GitHub page, where you can vote.
+- Built-in button symbols in PlayStation and Xbox style, plus shared symbols for the
+  shifter (now up to 7th gear), the dial, the D-pad and extra buttons.
+- A diagnostic log records what the app does and any error, so a problem can be
+  investigated. It stays on your PC; attach it when you report a bug.
+
+### Changed
+
+- The project is now called FH6 Button Icons Fix (`fh6-button-icons-fix.exe`), because
+  it will cover controllers too. Racing wheels stay its focus. Your backups and settings
+  move to the new data folder on first start.
+- Wheel profiles use format 2: each button names a built-in symbol, so a profile is a
+  single small file with no images. Format 1 profiles are no longer read. The G29
+  icons look exactly as before.
+- The "New wheel" issue form is replaced by "New mapping".
 
 ## [0.2.0] - 2026-10-24
 

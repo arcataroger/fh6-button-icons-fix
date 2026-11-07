@@ -42,3 +42,8 @@ body:
     attributes:
       label: Screenshots
       description: A screenshot of the app window and, if it is about the game, of the game.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Drag `app.log` here. To find it, click **Open** next to **Backups** in the app's Game card, then open the `logs` folder.

@@ -265,6 +265,37 @@ Numbers as shown by the game (1-based).
 Other inputs on the pt-BR install: steering = Axis 1, throttle = Axis 3, brake = Axis 4.
 The clutch axis number has not been recorded yet. The D-pad is POV switch 1.
 
+### Windows.Gaming.Input numbering (2026-10-24)
+
+`tools/button-probe` (plan 004) read the G29 through `Windows.Gaming.Input.RawGameController`.
+
+- Device: "Logitech G29", VID `046D`, PID `C24F`, 25 buttons, 1 switch, 4 axes.
+- Button index + 1 matches the game's number for all 25 buttons (user round, 2026-10-24).
+  The builder can therefore read numbers through Windows with no driver.
+- Moving the shifter can briefly report a neighbouring gear (13 → 15 → 13 within
+  ~0.3 s), and the dial can report the same step twice. The builder must not take the
+  first raw "down" blindly; it waits until the input is stable.
+- Not checked yet: the D-pad as switch 1, and whether input arrives while the window
+  has no focus. Both are covered by the builder check in the plan 004 Milestone.
+- Builder read rate (2026-11-07, user round with a diagnostic build). A normal press on
+  the G29 lasts about 100–270 ms. The builder read the wheel on a WPF `DispatcherTimer`
+  at the default Background priority. After about ten presses, WPF deferred the ticks
+  because input was pending, and the reads fell from ~25 ms apart to 200–900 ms apart,
+  so quick presses were lost and only held presses were taken. The UI thread was idle
+  (about 2 ms of work per second), `GetCurrentReading` took under 0.1 ms, and the effect
+  did not depend on window focus. Synthetic presses did not reproduce it. At Normal
+  priority the reads stayed ~25 ms apart for the whole mapping, and every button was
+  taken on the first press. In the first user round with the log (test build, Normal
+  priority), three gaps of ~170 ms showed up in a whole Buttons step and no press was
+  lost. The builder logs a warning for any gap over 100 ms.
+- Builder without window focus (2026-11-07, user round, G29): the buttons are still
+  captured, but the D-pad directions are not, because the active window takes them.
+  Mapping needs the app window in focus for the D-pad.
+- The D-pad passes through a diagonal on its way to and from a direction (Right →
+  Up-Right → Right). The builder reads a diagonal as "no direction", so a sloppy press
+  can count as two presses of the same direction. The second one shows the "already
+  mapped" message and needs no action.
+
 ## Validation status
 
 | Area | Status | Date |
@@ -279,6 +310,21 @@ The clutch axis number has not been recorded yet. The D-pad is POV switch 1.
 | Tool 0.1.0-test-002 on a copy of the original files | ZIP rules, 3 changed XAML entries, 58 Settings triggers (BR + EN), textures decoded within 1.5/255 of the profile PNGs; Apply/Restore round trip byte-identical | 2026-10-24 |
 | Tool 0.1.0-test-002 in game | Validated by the user: Apply, icons in prompts and in the Settings list, Restore | 2026-10-24 |
 | Tool 0.2.0-test-003 | New window only; patch unchanged. Smoke test on the fake install passes; Install and Restore validated by the user in game | 2026-10-24 |
+| Windows.Gaming.Input numbering on the G29, buttons 1–25 | Validated with `tools/button-probe`: index + 1 = game number | 2026-10-24 |
+| Tool 0.3.0-test-004 | Symbol-based G29 profile gives byte-identical icon PNGs to 0.2.0 (test); window and builder start with the G29 detected. Builder capture, install and migration pending the Milestone | 2026-10-24 |
+| Tool 0.3.0-test-004, agent checks on the real install (3.483.970.0) | The 0.2.0 and 0.3.0 `PatchBuilder` give byte-identical G29 files from the same originals, equal to the installed ones. Restore returns the three original hashes; re-applying returns the same patched hashes. The data folder was migrated by the user's first run | 2026-11-06 |
+| Tool 0.3.0-test-004, builder profile `teste-hehe` (18 buttons, no shifter) on 3.483.970.0 | Installed through Core: only the 3 XAML entries change in `UI.zip`; each `WheelIcons.zip` replaces buttons 1–12 and appends 20–25 (root and `Medium/`), leaving 13–19 alone. Alignment and CRCs valid (Core and the framework ZIP reader). In-game check pending | 2026-11-06 |
+
+### Game updates seen
+
+| Version | Seen on | Effect on the three files |
+|---|---|---|
+| 3.461.691.0 | 2026-10-23 | Research build. `UI.zip` `566f920b…` |
+| 3.479.874.0 | by 2026-11-02 | `UI.zip` changed to `b560b7b1…` and the patch was removed; both `WheelIcons.zip` unchanged. The tool rebuilt the patch from the new `UI.zip` |
+| 3.483.970.0 | 2026-11-05 | None of the three files changed, so the patch stayed installed and the install record kept version 3.479.874.0 with valid hashes |
+
+Status is decided by the file hashes, not by the manifest version, so an update that does
+not touch the three files leaves the patch working.
 
 ## Prompt sharpness (accepted limitation)
 
@@ -344,8 +390,71 @@ How we got there:
       seems to be gone. Which of the two changes caused it has not been isolated. The
       limitation stays documented until it is confirmed over more play.
 
+## Native prompt art and device recognition
+
+Read-only inspection of an unpatched install (3.461.691.0) and web research, 2026-10-24.
+The full report is local, in `_legacy/research/`.
+
+- **Prompt art exists for three device classes only:** Xbox gamepad, generic raw
+  controller and keyboard.
+  - `ControllerIcons.zip`: Xbox glyphs only (A/B/X/Y, Menu/View, bumpers, triggers,
+    sticks, D-pad directions), root and `Medium/`.
+  - `KeyboardIcons.zip`: arrow keys and a few generic keys.
+  - A name scan of the archives under `media/` found no PlayStation art and no art for
+    any named wheel.
+- **The stock UI never references `Wheel_Controller_N`.** It draws the number as text
+  over `Raw_Controller_Button_Background`. Replacing textures alone does not change the
+  prompts. A Nexus comment reports the same, from a player who only edited `WheelIcons.zip`.
+  The XAML patch is needed.
+- **The UI sees no device model.** `InputDeviceType` has three values in the XAML:
+  `GamepadWheel`, `RawGameController` and `KeyboardAndMouse`. `ControllerButtonType` uses
+  Xbox names only. `UI.zip` has no hits for PlayStation, DualSense, G29, Logitech, Fanatec
+  or Thrustmaster.
+- **The engine does recognise wheels by VID/PID, outside the UI:**
+  - `media/inputmappingprofiles.zip` (99 entries) holds default bindings for named
+    wheels, for example the G29 with `PrimaryDeviceVidPid="0x046dc24f"`.
+  - `media/wheeltunablesettingspc.zip` (47 entries) holds force-feedback settings named
+    by VID/PID, for example `ControllerFFB-0X046DC24F.ini`.
+
+  A recognised wheel gets bindings and force feedback, never glyphs. These files are a
+  possible source for a wheel catalog and for default button numbers; that is unverified.
+- **No native or third-party fix found** as of 2026-10-24:
+  - FH5 and FH6 on PC show Xbox prompts only. PlayStation pads need Steam Input or
+    DS4Windows, or the Nexus FH6 mod #2 "PlayStation Controller Icons (DualSense)",
+    which swaps gamepad glyphs and does not touch wheels.
+  - That mod was uploaded on 2026-05-12, and v1.1 came out on 2026-05-16. The Nexus page
+    showed 311 endorsements and 29,342 unique downloads on 2026-10-24. It installs by
+    copying a `media` folder over the game. Its assets need the author's permission to
+    reuse.
+  - Every wheel reported in FH5 and FH6 shows numbers, Xbox-licensed ones included.
+  - Steam Input ignores wheels.
+  - Virtual-pad tools (x360ce, ViGEmBus + HidHide) would give Xbox glyphs at the cost of
+    wheel features. ViGEmBus was archived in 2023.
+
+### Wheel catalog sources (2026-10-24)
+
+`catalog.json` lists 63 models for Logitech, Thrustmaster, Fanatec, MOZA, HORI and
+Turtle Beach. The full research is local, in `_legacy/scratch/catalog-research.md`.
+
+- **Models:** the FH6 "Supported Wheels and Devices" article on support.forza.net (last
+  updated 2026-05-19). Nacon and Mad Catz are on that list but not in the catalog yet.
+- **VID/PIDs:** public sources only. These are the Linux `hid-ids.h`, `hid-tmff2.h` and
+  `hid-ftec.h`, the oversteer `wheel_ids.py` and `usb.ids`. The T-GT id (044f:b684)
+  comes only from a driver database. 16 models have no public id and get no suggestion.
+- **Cross-check:** the game's `inputmappingprofiles.zip`, read only. Some ids the game
+  knows have no public source, and those were left out. Examples are 046d:c276 (likely
+  the RS50) and 046d:c261 (a second G920 id).
+- **Fanatec:** rims report the base's id, so each rim lists every base id, and rims come
+  before bases in the file. Detection suggests the first match, and the player corrects
+  it.
+- **Unverified:** the style of the G25, G27, MOMO, the Fanatec rims and the MOZA bases.
+  The platforms of the T248X, T98, T598, T128, RS50 and the Fanatec bases and rims are
+  also unverified; the Fanatec ones are listed as "PC" only.
+
 ## Open issues
 
+- **Coexistence with Nexus FH6 mod #2:** which files it replaces is unknown. If it
+  replaces `UI.zip`, the tool reports an unknown state.
 - **White disc on the "Dirigir" (Drive) prompt** in the pause menu bottom bar, seen
   during size test 1. The decoded test textures are correct, so its source is unknown.
 - **No pedal or steering icons.** Axis rows ("Eixo 1/3/4") stay as text and the game

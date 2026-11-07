@@ -1,4 +1,4 @@
-// FH6 Wheel Icons — interactive prototype. No real actions: every operation is simulated.
+// FH6 Button Icons Fix — interactive prototype. No real actions: every operation is simulated.
 "use strict";
 
 const $ = (id) => document.getElementById(id);
@@ -14,6 +14,11 @@ const PROFILES = [
   {
     id: "logitech-g29",
     name: "Logitech G29",
+    // Next version: the catalog model this mapping belongs to, and its credits.
+    model: "Logitech G29 (PC, PS4, PS5)",
+    author: "marinsgabriel1997",
+    confirmations: 12,
+    gameVersion: "3.461.691.0",
     buttons: G29_LABELS.map((label, i) => ({
       number: i + 1,
       label,
@@ -67,6 +72,13 @@ function presentStatus() {
       body: "Click Browse… under Game and pick the game's Content folder.",
       primary: { label: "Find game folder", run: browse } };
   }
+  // Next: a catalog wheel nobody has mapped yet. The status asks for the profile.
+  if (p.unmapped && (state.kind === "original" || state.kind === "patched")) {
+    return { tone: "warning", title: "This wheel isn't mapped yet",
+      body: `Nobody has mapped the ${p.name} buttons yet. Create its profile: press each button once, it takes about two minutes. You can then send it so other players get it too.`,
+      primary: { label: "Create profile", run: () => openBuilder(p.name) },
+      secondary: state.kind === "patched" ? { label: "Restore original game files", run: restore } : undefined };
+  }
   switch (state.kind) {
     case "original":
       return { tone: "ready", title: "Ready to install",
@@ -74,7 +86,7 @@ function presentStatus() {
         primary: { label: "Install icons", run: install, enabled: valid } };
     case "patched":
       if (state.installed === p.name) {
-        return { tone: "installed", title: "Icons installed",
+        return { tone: "installed", title: "Icons installed", feedback: true,
           body: `Forza Horizon 6 shows the ${p.name} icons.`,
           secondary: { label: "Restore original game files", run: restore } };
       }
@@ -97,6 +109,7 @@ function render() {
   $("status-title").textContent = s.title;
   $("status-body").textContent = s.body;
   $("progress").hidden = s.tone !== "busy";
+  $("feedback").hidden = !s.feedback;
 
   setButton($("primary"), s.primary);
   setButton($("secondary"), s.secondary);
@@ -131,14 +144,17 @@ function setButton(el, action) {
 function renderWheel() {
   const p = state.selected;
   const strip = $("strip"), grid = $("grid"), errors = $("profile-errors");
-  strip.replaceChildren(...p.buttons.slice(0, 8).map((b) => icon(b.icon, b.label)));
+  // Profiles made in the builder can use drawn symbols (badge, from prototipo-builder.js).
+  const art = (b, size) => (b.symbol ? badge(b.symbol, size) : icon(b.icon, b.label));
+  strip.replaceChildren(...p.buttons.slice(0, 8).map((b) => art(b, "strip")));
   grid.replaceChildren(...p.buttons.map((b) => {
     const fig = document.createElement("figure");
     const cap = document.createElement("figcaption");
     cap.innerHTML = `<b>${b.number}</b> · ${b.label}`;
-    fig.append(icon(b.icon, b.label), cap);
+    fig.append(art(b, "md"), cap);
     return fig;
   }));
+  if (typeof renderMapping === "function") renderMapping();
   const hasButtons = p.buttons.length > 0;
   $("see-all").hidden = !hasButtons;
   $("see-all").textContent = state.seeAll ? "Show fewer" : `See all ${p.buttons.length}`;
@@ -185,7 +201,7 @@ async function install() {
   if (!state.faqAcknowledged) {
     const ok = await dialog({
       title: "Before you install",
-      body: "FH6 Wheel Icons changes Forza Horizon 6 UI files on your computer. The Forza Support FAQ says modifying game files is not allowed, so use it at your own risk. You can restore the original game files at any time from this window.",
+      body: "FH6 Button Icons Fix changes Forza Horizon 6 UI files on your computer. The Forza Support FAQ says modifying game files is not allowed, so use it at your own risk. You can restore the original game files at any time from this window.",
       ok: "I understand",
     });
     if (!ok) return;
@@ -277,9 +293,40 @@ function syncProtoState() {
     : { original: "original", unknownNoMarks: "unknown-nomarks", unknownMarks: "unknown-marks" }[state.kind];
 }
 
+const isNext = () => document.body.dataset.version === "next";
+
+// 0.2.0 lists the profiles; Next lists the wheel catalog (fillCatalog, prototipo-catalog.js).
+function fillProfiles() {
+  if (isNext() && typeof fillCatalog === "function") return fillCatalog();
+  const released = PROFILES.filter((p) => !p.custom && !p.alternative);
+  $("profile").replaceChildren(...released.map((p) => new Option(p.name, PROFILES.indexOf(p))));
+  $("profile").value = String(PROFILES.indexOf(state.selected));
+}
+
+// Each version shows the window as it was (or is planned) in that release.
+// Elements with the v-next class only exist in the next version.
+function applyVersion(version) {
+  document.body.dataset.version = version;
+  $("win-new").hidden = version === "0.1.0";
+  $("win-old").hidden = version !== "0.1.0";
+  $("version").textContent = version === "next" ? "v0.3.0" : "v0.2.0";
+  PROFILES[0].name = version === "next" ? PROFILES[0].model : "Logitech G29";
+  if (version === "next") {
+    if (typeof selectModel === "function") selectModel(state.selected.model || PROFILES[0].model);
+    return;
+  }
+  if (typeof closeBuilder === "function") closeBuilder();
+  // Profiles made in the builder, and the catalog's extra mappings, do not exist in released versions.
+  for (let i = PROFILES.length - 1; i >= 0; i--) if (PROFILES[i].custom) PROFILES.splice(i, 1);
+  if (!PROFILES.includes(state.selected) || state.selected.alternative) state.selected = PROFILES[0];
+  fillProfiles();
+  render();
+}
+
 function init() {
-  $("profile").replaceChildren(...PROFILES.map((p, i) => new Option(p.name, i)));
+  fillProfiles();
   $("profile").onchange = (e) => {
+    if (isNext()) return selectModel(e.target.value);
     state.selected = PROFILES[Number(e.target.value)];
     state.seeAll = false;
     render();
@@ -291,11 +338,8 @@ function init() {
 
   $("proto-state").onchange = (e) => applyProtoState(e.target.value);
   $("proto-reset").onclick = () => { state.faqAcknowledged = false; toast("First-run confirmation will show again."); };
-  document.querySelectorAll("[data-design]").forEach((b) => (b.onclick = () => {
-    document.querySelectorAll("[data-design]").forEach((x) => x.classList.toggle("on", x === b));
-    $("win-new").hidden = b.dataset.design !== "new";
-    $("win-old").hidden = b.dataset.design !== "old";
-  }));
+  $("proto-version").onchange = (e) => applyVersion(e.target.value);
+  applyVersion($("proto-version").value);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !$("modal").hidden) $("modal-cancel").click();
   });

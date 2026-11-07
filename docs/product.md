@@ -1,6 +1,6 @@
 # Product
 
-This document guides the scope of `fh6-wheel-icons`. It describes the intended product.
+This document guides the scope of `fh6-button-icons-fix`. It describes the intended product.
 The first version is implemented in plan 002 and has not been released yet. The patch it
 applies is described in [research-notes.md](research-notes.md) and
 [how-it-works.md](how-it-works.md).
@@ -26,7 +26,7 @@ player's wheel.
   The action sits inside the status card, so it is always visible at the top. Wide
   windows show the wheel card in a second column with every icon:
   - **Install icons** builds the patch from the player's own game files and installs it.
-  - **Restore original game files** puts back the original files.
+  - **Restore original** puts back the original files.
 
   A "Game" card is always visible with the game folder and **Browse…**, the store, the
   game version and the backup folder. A footer holds Help, GitHub, the version and a
@@ -39,27 +39,85 @@ player's wheel.
   - Every file is verified by SHA-256.
   - Nothing runs while the game is open.
   - Any failure rolls back.
-- **Wheel profiles:** each supported wheel is a profile contributed by the community
-  through pull requests. The Logitech G29 is the first one.
+- **Wheel selector:** a "Connected" section comes first with the connected wheels,
+  tagged "Mapped" or "Not mapped yet": a wheel the catalog recognises shows its model
+  name, an unknown one its Windows name. The mapped wheels follow: the shipped ones and
+  the ones mapped on this PC. Other catalog models are never listed; the catalog only
+  recognises the connected wheel. Until the player picks, the app selects the installed
+  profile, else the first connected wheel. With neither, nothing is selected: the box
+  shows "Pick your wheel", the status says "Connect your wheel, or pick it from the
+  list" and **Install icons** is off. Dropdowns scroll by pixel.
+  - A mapped wheel shows "Mapped by … · ✓ N players confirmed · game V". When it has
+    several mappings, each one is its own item in the selector, with its credit on the
+    right ("by @user", "made on this PC"), the official one first.
+  - A profile made on this PC ends that line with **Delete**, which asks first and
+    removes the profile from the PC. Its icons stay in the game until **Restore
+    original**. Shipped profiles cannot be deleted.
+  - A connected wheel with no mapping says "Your <wheel> isn't mapped yet" and offers
+    **Create profile** as the primary action.
+- **Create a profile card:** below the wheel card, "Map the wheel connected to this
+  PC." with **Create profile**. It always maps the connected wheel, whatever is
+  selected.
+  - After an install with a mapping that has a GitHub issue, the status card asks "Do
+    the icons match your wheel's buttons?". Yes and No open the issue, where the vote
+    is a 👍 or 👎 reaction.
+- **Profile builder:** **Create profile** switches the main window to mapping mode:
+  the status, game, wheel and create-profile cards hide, and the steps take their place
+  with **Cancel**, under a heading that names the wheel being mapped. The device is the
+  connected wheel (a device selector appears when several are connected; with none, the
+  builder asks to connect one and continues once it is). The model is the catalog model
+  of that device; a mapped model gets another mapping. The steps are:
+  1. the button style, only for a wheel the catalog does not know (a catalog model sets
+     it);
+  2. the standard buttons, D-pad included;
+  3. the shifter, captured straight away like the buttons, with **No shifter** to skip
+     the step;
+  4. extra buttons with a symbol palette;
+  5. the model name (only outside the catalog, pre-filled with the Windows name) and an
+     optional credit.
+
+  Cancel or closing the window asks before discarding recorded buttons. The builder
+  reads the buttons through Windows (`Windows.Gaming.Input`, no driver). The
+  profile is saved on the PC and works right away. The share screen then offers
+  **Send to the developer** (a pre-filled GitHub issue) and **Copy mapping**, and shows
+  exactly what is sent. New mappings reach other players in the next release; the app
+  stays offline.
 - **Unknown state:** if the game files match no known hash (usually after a game
   update) and carry no trace of the patch, the window offers
   **Use current files as originals**, with confirmation. If they still carry the patch,
   it asks the player to verify the game files in the Xbox app or Steam.
 - **Game detection:** the Xbox app and Steam installs are found automatically; the
   player can also browse to the folder. Steam is untested.
-- **Backups and state** are kept in `%LOCALAPPDATA%\fh6-wheel-icons\`, grouped by game
-  version.
+- **Backups, state and builder profiles** are kept in
+  `%LOCALAPPDATA%\fh6-button-icons-fix\`. Backups are grouped by game version, and
+  builder profiles live in its `profiles\` folder.
+- **Diagnostic log:** `logs\app.log` in the same folder records each session: the app
+  and Windows versions, connected wheels, the game found and the state of its files,
+  every action with its steps and result, the builder's captures, and every error with
+  its details. Past 5 MB at startup it becomes `app.1.log`. It stays on the PC; the
+  player attaches it to a bug report.
 - **Languages:** the Settings list is patched for every game language installed when the
   patch is applied, using the game's own string tables.
-- **Distribution:** a zip on GitHub Releases (`fh6-wheel-icons-X.Y.Z-win-x64.zip`) with
-  a self-contained single-file `.exe` and the `profiles/` folder, plus
+- **Distribution:** a zip on GitHub Releases (`fh6-button-icons-fix-X.Y.Z-win-x64.zip`) with
+  a self-contained single-file `.exe`, the `profiles/` and `symbols/` folders and
+  `catalog.json`, plus
   `SHA256SUMS.txt`. No installer and no runtime to install. The exe is not code-signed,
   so Windows SmartScreen warns on first run.
+  - The same zip will also be published on Nexus Mods as a manual download (decided
+    2026-10-24), because FH6 players look for mods there. Mod managers such as Vortex do
+    not fit: they copy ready-made files into the game, and the patch is built from each
+    player's own files. GitHub stays the source of code, releases and profiles.
 
 ## Visual identity
 
-- **Name:** "FH6 Wheel Icons" for people (window, icon, README). The repository, exe,
-  zip and data folder use `fh6-wheel-icons`.
+- **Name:** "FH6 Button Icons Fix" for people (window, icon, README). The repository,
+  exe, zip and data folder use `fh6-button-icons-fix`.
+  - The Nexus Mods title is "Button Icons Fix – Wheels & Controllers". The game is
+    already the context there, so the title has no "FH6".
+  - Until plan 004 the project was `fh6-wheel-icons` ("FH6 Wheel Icons"). It was
+    renamed because it will cover controllers too, with racing wheels as its focus. The
+    app moves an old `%LOCALAPPDATA%\fh6-wheel-icons` data folder to the new name on
+    first start.
 - **Colours:** a dark theme with a fixed graphite background that does not follow the
   system theme, and one orange accent, `#FF6B1A`, on the primary action and the status.
   No Forza Horizon pink or magenta, and no Forza or manufacturer logos.
@@ -69,30 +127,36 @@ player's wheel.
   one obvious action, and shows the game it found (folder, store, version) in a compact
   card.
 
-## Wheel profiles
+## Wheel profiles and catalog
 
-A profile describes one wheel model:
+A profile is one mapping of one wheel model:
 
-- its name and id;
-- the map from the game's button numbers (1-based) to icons;
-- the icon art: one 400×400 PNG per button, following the art rules in
-  [how-it-works.md](how-it-works.md#e-draw-the-icons);
-- optionally, D-pad directions and, in the future, axis icons.
+- its id, the model name with platforms, and the button style (PlayStation or Xbox);
+- the map from the game's button numbers (1-based) to the app's built-in symbols;
+- the D-pad mode;
+- the credit, the game version and the number of players who confirmed it.
 
-The format is defined in [profile-format.md](profile-format.md). Profiles are folders
-inside `profiles/` next to the exe, so contributors need no code changes, and a new
-profile can be tried without a new release. [CONTRIBUTING.md](../CONTRIBUTING.md) explains how
-to find each button's number in the game and how to draw the icons. An AI assistant such as Claude or
-Codex can help with both.
+The format is defined in [profile-format.md](profile-format.md). Profiles carry no art:
+the app ships a symbol set in PlayStation and Xbox style, drawn by the project, with
+shared symbols for the shifter, the dial, plus and minus, the D-pad and extras. Shipped
+profiles are folders in `profiles/` next to the exe; builder profiles are in the data
+folder. When a wheel has several mappings, the one with the most confirmations is the
+official one.
+
+`catalog.json` lists every known wheel model, mapped or not, with its style, its
+platforms and its USB ids (VID/PID) for detection. The first content is the FH6 official
+wheel list for Logitech, Thrustmaster, Fanatec, MOZA, HORI and Turtle Beach. Removable
+rims are listed one by one. Contributors add models and mappings by pull request; see
+[CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Planned architecture
 
 | Part | Responsibility |
 |---|---|
-| Core library | Locate the game install, back up and verify files, read and rewrite the game ZIP archives (order, CRC, 4096-byte alignment), patch the UI XAML, encode icons to `.swatchbin` (BC7), install, restore |
-| WPF app | The launcher window over Core |
+| Core library | Locate the game install, back up and verify files, read and rewrite the game ZIP archives (order, CRC, 4096-byte alignment), patch the UI XAML, encode icons to `.swatchbin` (BC7), install, restore; load profiles, the symbol set and the catalog; the profile builder as a state machine and the share payload |
+| WPF app | The launcher window, with the builder as its mapping mode, over Core, and the `Windows.Gaming.Input` adapter |
 | Tests | xUnit tests for Core, using synthetic archives and textures, never game files |
-| Profiles | Data folders, one per wheel, with the button map and icons |
+| Profiles, symbols, catalog | Data next to the exe: one folder per mapping, the symbol art, and the wheel list |
 
 Stack: C# / .NET 10 LTS, WPF, published as a self-contained single-file exe for
 `win-x64`. Core uses BCnEncoder.NET for BC7 encoding and StbImageSharp for PNG
@@ -117,7 +181,6 @@ These come from how the game's UI works and are documented in
 - Shipping any game file, or downloading game data.
 - Changing anything other than the button prompt icons: no gameplay, controls or
   force-feedback changes.
-- Detecting the wheel model automatically from USB.
 - Platforms other than Windows; consoles are not supported.
 
 ## Roadmap
@@ -128,11 +191,21 @@ These come from how the game's UI works and are documented in
    redesigned window for non-technical players, a user-first README, and the
    contributor guide (`CONTRIBUTING.md`) with issue and PR templates.
 3. **Axis icons** for throttle, brake, clutch and steering, defined per profile.
-4. **Profile builder in the app (idea, not planned).** The player presses each wheel
-   button, the app shows its number (read through the Windows game controller API, no
-   driver), and the player picks an icon from a built-in set, such as PlayStation- and
-   Xbox-style symbols drawn for the project or the game's own gamepad prompts read
-   from the install. The result is saved as a normal profile that can also become a
-   pull request. To check first: that the Windows button numbers match the game's,
-   using the known G29 map.
-5. **Translation** of the window, starting with Portuguese.
+4. **Plan 004 — profile builder and wheel catalog.** The rename to FH6 Button Icons
+   Fix, the built-in symbol set, profile format 2, the wheel catalog with detection,
+   the builder with the share screen, credits, several mappings per wheel and the vote
+   prompt (0.3.0).
+   - Next: GitHub Actions that turn a mapping issue into a pull request and count the
+     votes. Until then, `confirmations` is maintained by hand.
+
+5. **Controller icons (idea, not planned).** It comes after the wheel work, which stays
+   the focus.
+   - Controllers the game treats as raw controllers already show numbers and use the
+     wheel path and profiles.
+   - Controllers the game treats as Xbox pads would get PlayStation- or Xbox-style
+     variants. This would replace the two `ControllerIcons.zip` archives too, so it
+     changes the "only three game files" contract, and it needs the project's own art.
+   - The context is in [research-notes.md](research-notes.md#native-prompt-art-and-device-recognition).
+
+The window stays in English only; translating it is not planned. The patch covers
+every installed game language on its own (see Languages above).

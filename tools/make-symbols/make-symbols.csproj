@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Not part of the solution. Draws every built-in symbol PNG that is missing under symbols/ (it never
+       overwrites an existing file) and a contact sheet of all symbols. Run from the repository root:
+       dotnet run, project tools/make-symbols, configuration Release [contact-sheet.png]
+       The contact sheet defaults to _legacy/scratch/symbols-contact.png. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+</Project>

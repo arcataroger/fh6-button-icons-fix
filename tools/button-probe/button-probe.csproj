@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Not part of the solution. Diagnostic tool: shows the button, switch and axis numbers a
+       racing wheel reports through Windows.Gaming.Input.RawGameController, to compare with the
+       numbering the game shows. Run with "dotnet run" with the project path tools/button-probe from the
+       repository root. Publish a single exe with:
+       "dotnet publish tools/button-probe" with the options: configuration Release, runtime win-x64,
+       self-contained, PublishSingleFile=true, IncludeNativeLibrariesForSelfExtract=true, output
+       folder releases/test/button-probe. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ButtonProbe</RootNamespace>
+  </PropertyGroup>
+
+</Project>

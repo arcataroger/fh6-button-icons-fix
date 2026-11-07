@@ -5,8 +5,9 @@ Forza Horizon 6. It starts with finding the game files and ends with restoring t
 originals. The raw findings, test results and open issues are in
 [research-notes.md](research-notes.md).
 
-Everything below was done by hand, with Python scripts, during the G29 work. The
-`fh6-wheel-icons` tool will automate the same steps.
+Everything below was first done by hand, with Python scripts, during the G29 work. The
+`fh6-button-icons-fix` tool now automates the same steps: the player only picks a wheel
+profile, and the profile builder covers step D.
 
 > Modifying game files is against the Forza FAQ. Back up the originals first; a game
 > update or a file verification in the Xbox app or Steam will overwrite the patch.
@@ -14,7 +15,7 @@ Everything below was done by hand, with Python scripts, during the G29 work. The
 ## Overview
 
 ```text
- wheel buttons ──► button numbers ──► icon art (PNG)
+ wheel buttons ──► button numbers ──► symbols (built-in PNG art)
                                           │
                                           ▼
                      textures (.swatchbin, BC7) ──► WheelIcons.zip (normal + HiRes)
@@ -87,15 +88,25 @@ The game shows the button number itself, so no external tool is needed.
 4. Note the axis numbers as well (steering, throttle, brake, clutch) for future axis
    icons.
 
-The G29 map is in [research-notes.md](research-notes.md#g29-button-map). An AI assistant
-can help turn a list of notes like "pressed Circle → Button 3" into the map table.
+The G29 map is in [research-notes.md](research-notes.md#g29-button-map).
+
+The app's profile builder does the same through Windows: it reads the wheel as a
+`Windows.Gaming.Input.RawGameController`, whose button index + 1 is the game's number
+(checked on the G29). It asks for each standard button in turn and takes a press only
+when it is stable, because shifters bounce between two gears and dials send short
+pulses. Then it saves a profile that maps each number to a symbol id
+([profile-format.md](profile-format.md)). The D-pad is recorded as the POV switch
+(`"dpad": "game"`) or as button numbers.
 
 ## E. Draw the icons
 
-Create one 400×400 RGBA PNG per button. Draw it centred, with a transparent
-background, in a style close to the game's own prompts. For the G29 we drew a plain dark
-disc with the symbol (✕ □ ○ △ in PlayStation colours, or a text label like `R1`, `G3`,
-`PS`), with **no outer ring**.
+The app ships one 400×400 RGBA PNG per symbol in `symbols/playstation/`,
+`symbols/xbox/` and `symbols/common/`, so profiles carry no art. The art is centred on
+a transparent background, in a style close to the game's own prompts: a plain dark disc
+with the symbol (✕ □ ○ △ in PlayStation colours, A B X Y in Xbox colours, or a text
+label like `R1`, `G3`, `PS`), with **no outer ring**. The G29 icons became the
+PlayStation and common art; `tools/make-symbols` draws the rest and never overwrites an
+existing file.
 
 Keep the art bold, with thick lines. Menu prompts are only about 35–40 px on screen, so
 a 400 px line narrower than about 25 px ends up around 1 px wide and looks dotted. A thin

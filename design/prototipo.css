@@ -1,4 +1,4 @@
-/* FH6 Wheel Icons — prototype styles. Colours mirror the planned WPF Theme.xaml. */
+/* FH6 Button Icons Fix — prototype styles. Colours mirror the planned WPF Theme.xaml. */
 :root {
   --bg: #15171C;          /* window */
   --card: #1E2128;        /* cards */
@@ -272,3 +272,123 @@ body {
   .game dl { grid-template-columns: 96px minmax(0, 1fr); }
 }
 .select select { min-width: 0; text-overflow: ellipsis; }
+
+/* ---------- versions ---------- */
+body:not([data-version="next"]) .v-next { display: none !important; }
+#open-builder { white-space: nowrap; font-weight: 600; }
+
+/* ---------- profile builder (Next) ---------- */
+.builder {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  padding: 22px 28px 18px; gap: 14px;
+}
+.b-head h2 { margin: 10px 0 12px; font-size: 22px; font-weight: 600; }
+.stepper { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--text-2); }
+.stepper li { display: flex; align-items: center; gap: 7px; }
+.stepper li::before {
+  content: attr(data-n); width: 22px; height: 22px; border-radius: 50%;
+  display: inline-grid; place-items: center; font-size: 12px; font-weight: 600;
+  border: 1px solid #454B57;
+}
+.stepper li.on { color: var(--text); font-weight: 600; }
+.stepper li.on::before { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.stepper li.done::before { content: "\2713"; background: var(--card); border-color: var(--green); color: var(--green); }
+
+.b-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding-right: 4px; }
+.b-foot { display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--border); padding-top: 14px; }
+.b-foot .btn { min-width: 120px; }
+.b-lead { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.5; max-width: 70ch; }
+.b-hint { margin: 8px 0 0; color: var(--text-2); font-size: 12.5px; line-height: 1.4; }
+.b-warn { margin: 0; color: var(--amber); font-size: 14px; }
+.b-card .select select { font-size: 14px; }
+
+.b-styles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.b-style {
+  font: inherit; color: var(--text); text-align: left; cursor: pointer;
+  background: var(--bg); border: 2px solid var(--border); border-radius: 10px; padding: 14px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.b-style:hover { border-color: #454B57; }
+.b-style.on { border-color: var(--accent); }
+.b-style .b-hint { margin: 0; }
+.b-style-icons { display: flex; gap: 6px; margin-bottom: 4px; }
+
+.b-choice { display: flex; gap: 10px; flex-wrap: wrap; }
+.b-choice .btn { font-size: 14px; padding: 9px 16px; }
+.b-choice .btn.on { border-color: var(--accent); background: var(--card-hover); }
+
+.b-capture { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+.b-capture-text { flex: 1; min-width: 220px; }
+.b-capture h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; }
+.b-capture h3 b { color: var(--accent); }
+.b-listen { margin: 0; color: var(--text-2); font-size: 14px; animation: pulse 1s infinite alternate; }
+.b-ok { margin: 0; color: var(--green); font-size: 14px; font-weight: 600; }
+.b-err { margin: 0; color: var(--red); font-size: 14px; }
+.b-capture-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn.proto { background: transparent; color: #C9CDD4; border: 1px dashed #6A717E; }
+.b-bar { flex-basis: 100%; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-2); }
+.b-bar .progress { flex: 1; margin: 0; }
+.progress.static span { animation: none; width: 0; transition: width .25s; }
+
+.b-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.b-item {
+  font: inherit; color: var(--text); text-align: left; cursor: pointer;
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px;
+}
+div.b-item { cursor: default; grid-template-columns: auto 1fr auto; }
+.b-item .b-icon { grid-row: span 2; }
+.b-item-label { font-size: 13px; }
+.b-item-result { font-size: 12px; color: var(--text-2); }
+.b-item .link { grid-row: span 2; grid-column: 3; font-size: 12px; }
+.b-item:hover { border-color: #454B57; }
+.b-item.current { border-color: var(--accent); }
+.b-item.mapped .b-item-result { color: var(--green); }
+.b-item.skipped { opacity: .55; }
+
+.b-palette { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.b-pick { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 4px; cursor: pointer; }
+.b-pick:hover { border-color: var(--accent); }
+
+.b-input {
+  width: 100%; font: inherit; font-size: 15px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px;
+}
+.b-input:focus { border-color: var(--accent); outline: none; }
+.b-summary .b-grid { margin-top: 4px; max-height: none; overflow: visible; }
+
+/* Button art: the G29 PNGs or a drawn badge, at four sizes. */
+.b-icon { width: 36px; height: 36px; flex: none; }
+.b-icon.sm { width: 30px; height: 30px; }
+.b-icon.md { width: 52px; height: 52px; }
+.b-icon.strip { width: 44px; height: 44px; }
+.b-icon.lg { width: 96px; height: 96px; }
+.badge {
+  display: inline-grid; place-items: center; border-radius: 50%;
+  font-weight: 700; color: #fff; background: #3A3F4A; font-size: 15px; line-height: 1;
+}
+.badge.sm { font-size: 13px; }
+.badge.md { font-size: 24px; }
+.badge.lg { font-size: 40px; }
+.badge.xa { background: #4CAF2E; }
+.badge.xb { background: #D9372F; }
+.badge.xx { background: #2F78D9; }
+.badge.xy { background: #E5B800; color: #15171C; }
+.badge.xhome { background: #E8EAED; color: #15171C; }
+.badge.pill { border-radius: 30%; background: #3A3F4A; }
+.badge.plain { background: #2E333D; color: var(--text); }
+.b-shown { color: var(--text); }
+
+/* ---------- wheel catalog (Next) ---------- */
+.mapping { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; font-size: 12.5px; color: var(--text-2); }
+.mapping:empty { display: none; }
+.mapping b { color: var(--text); font-weight: 600; }
+.mapping .tag { background: rgba(61,214,140,.14); color: var(--green); border-radius: 999px; padding: 2px 9px; font-weight: 600; }
+.mapping-select { flex: 1 1 220px; }
+.mapping-select select { font-size: 12.5px; padding: 5px 30px 5px 10px; }
+.status p.feedback { margin-top: 12px; font-size: 13px; }
+.feedback .link { margin-left: 10px; }
+.b-name { margin: 0; font-size: 16px; font-weight: 600; }
+.b-gap { margin-top: 16px; }
+.b-style:disabled { opacity: .35; cursor: not-allowed; }
+.b-json { margin: 6px 0 0; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 11.5px; color: var(--text-2); white-space: pre-wrap; word-break: break-all; max-height: 120px; overflow: auto; }

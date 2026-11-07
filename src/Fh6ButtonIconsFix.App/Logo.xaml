@@ -1,0 +1,46 @@
+<!-- The FH6 Button Icons Fix logo: a steering wheel (rim and spokes) with an orange button disc at the hub.
+     Colours are literal on purpose: tools/make-icon loads this file without the theme to render app.ico. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DrawingImage x:Key="LogoImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <!-- Fixes the bounds to the 64 x 64 canvas. -->
+                <GeometryDrawing Brush="Transparent">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,64,64" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <!-- Rim -->
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#F2F4F8" Thickness="7" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="32,32" RadiusX="25" RadiusY="25" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <!-- Spokes: left, right and down -->
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#F2F4F8" Thickness="7" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M10,34 L54,34 M32,34 L32,56" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <!-- Graphite gap around the button, then the button itself -->
+                <GeometryDrawing Brush="#15171C">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="32,32" RadiusX="13" RadiusY="13" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#FF6B1A">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="32,32" RadiusX="10" RadiusY="10" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>

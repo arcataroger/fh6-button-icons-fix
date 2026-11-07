@@ -6,10 +6,10 @@
 
 <!-- Delete this section if the pull request is not a new wheel. -->
 
-- [ ] Only `profiles/<id>/` is added; `id` matches the folder name.
-- [ ] One 400×400 PNG with a transparent background per button, drawn by me (no
-      manufacturer or game art).
-- [ ] Button numbers checked in Settings → Controls → Wheel.
+- [ ] Only `profiles/<id>/profile.json` is added (format 2); `id` matches the folder name.
+- [ ] Its `model` is in `catalog.json`, or the pull request adds the model there.
+- [ ] Button numbers checked in Settings → Controls → Wheel, or recorded with the
+      app's profile builder.
 - [ ] Tested in game with the app: prompts and the Settings list show the icons.
 - [ ] Screenshots attached.
 

@@ -1,9 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/Fh6WheelIcons.App/Fh6WheelIcons.App.csproj" />
-    <Project Path="src/Fh6WheelIcons.Core/Fh6WheelIcons.Core.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/Fh6WheelIcons.Core.Tests/Fh6WheelIcons.Core.Tests.csproj" />
-  </Folder>
-</Solution>

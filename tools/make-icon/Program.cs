@@ -1,4 +1,4 @@
-// Renders src/Fh6WheelIcons.App/Logo.xaml to PNG at 16-256 px and packs them into app.ico.
+// Renders src/Fh6ButtonIconsFix.App/Logo.xaml to PNG at 16-256 px and packs them into app.ico.
 // Run from the repository root:  dotnet run --project tools/make-icon
 using System.IO;
 using System.Windows;
@@ -8,7 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
 int[] sizes = [16, 24, 32, 48, 64, 128, 256];
-var appFolder = Path.GetFullPath(Path.Combine("src", "Fh6WheelIcons.App"));
+var appFolder = Path.GetFullPath(Path.Combine("src", "Fh6ButtonIconsFix.App"));
 if (!File.Exists(Path.Combine(appFolder, "Logo.xaml")))
 {
     Console.Error.WriteLine("Run this from the repository root.");

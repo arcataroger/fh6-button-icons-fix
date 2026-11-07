@@ -1,0 +1,38 @@
+name: New mapping
+description: Send a wheel mapping made with the app's profile builder.
+title: "Mapping: "
+labels: ["new mapping"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        The app fills in this form when you click **Send to the developer**. Check the
+        fields and click **Submit new issue**. The mapping is checked and added to the
+        next version. Other players with the same wheel can vote with 👍 or 👎 on this issue.
+  - type: input
+    id: model
+    attributes:
+      label: Wheel model
+      placeholder: Logitech G29 (PC, PS4, PS5)
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Credit as
+      description: Shown as "Mapped by" next to the wheel. Leave it empty to stay anonymous.
+  - type: textarea
+    id: mapping
+    attributes:
+      label: Mapping
+      description: >-
+        The profile JSON from the app. If this field is empty, click **Copy mapping** in
+        the app and paste it here.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: For example a button that did not work, or a photo of the wheel.

@@ -1,8 +1,8 @@
-# fh6-wheel-icons project instructions
+# fh6-button-icons-fix project instructions
 
 ## Context and scope
 
-- `fh6-wheel-icons` is a Windows tool that replaces the generic button numbers Forza
+- `fh6-button-icons-fix` is a Windows tool that replaces the generic button numbers Forza
   Horizon 6 shows for racing wheels with real button icons. Contributors add support for
   more wheels as profiles through pull requests; the Logitech G29 is the first profile.
 - The product is a simple launcher: pick a wheel profile, then **Apply icons** or
@@ -15,16 +15,20 @@
   - Plan 002 built the tool; its Milestone was accepted on 2026-10-24. Plan 003 gave
     it a visual identity, a user-first README and `CONTRIBUTING.md`; its Milestone was
     accepted on 2026-10-24 (0.2.0).
-  - For development, the environment variable `FH6WI_DATA_DIR` makes the app keep its
-    state and backups in another folder instead of `%LOCALAPPDATA%h6-wheel-icons`.
+  - Plan 004 renamed the project, added the profile builder, the wheel catalog, the
+    built-in symbols and a diagnostic log (`logs\app.log` in the data folder); its
+    Milestone was accepted on 2026-11-07 (0.3.0, not committed yet).
+  - For development, the environment variable `FH6BIF_DATA_DIR` makes the app keep its
+    state and backups in another folder instead of `%LOCALAPPDATA%\fh6-button-icons-fix`.
 - Decided stack for the tool: C# / .NET 10 LTS and WPF, published as a self-contained
   single-file exe. The solution has a Core library, the WPF app and xUnit tests. There is
   no CLI (decided in plan 002).
   The user prefers Windows-native technology over Python.
 - Do not treat as implemented anything that is only in plans, docs or the README roadmap.
-- The local project folder was called `forza6-g29-icons` until the Milestone of plan
-  001, when the user renames it to `fh6-wheel-icons`. Old paths in `_legacy/` files and
-  in older notes may still use the old name.
+- The project was called `forza6-g29-icons` until plan 001 and `fh6-wheel-icons` until
+  plan 004, which renamed it to `fh6-button-icons-fix`. The local folder may still use
+  an older name. Old paths and names in `_legacy/`, `plans/done/`, past `CHANGELOG.md`
+  entries and older notes are history.
 
 ## Language
 
@@ -34,14 +38,17 @@
 
 ## Environment and commands
 
-- The solution is `fh6-wheel-icons.slnx`: `src/Fh6WheelIcons.Core`,
-  `src/Fh6WheelIcons.App` (WPF, exe `fh6-wheel-icons`) and
-  `tests/Fh6WheelIcons.Core.Tests` (xUnit). The version is in `Directory.Build.props`.
+- The solution is `fh6-button-icons-fix.slnx`: `src/Fh6ButtonIconsFix.Core`,
+  `src/Fh6ButtonIconsFix.App` (WPF, exe `fh6-button-icons-fix`) and
+  `tests/Fh6ButtonIconsFix.Core.Tests` (xUnit). The version is in `Directory.Build.props`.
 - Build: `dotnet build -c Release` (warnings are errors).
 - Test: `dotnet test -c Release`.
 - Publish the exe:
-  `dotnet publish src/Fh6WheelIcons.App -p:PublishProfile=win-x64 -o <folder>`. For a
+  `dotnet publish src/Fh6ButtonIconsFix.App -p:PublishProfile=win-x64 -o <folder>`. For a
   test build, add `-p:Version=<version>-test-<plan>`.
+- Builds are published straight into a folder named after the version, never as a loose
+  exe or a zip: `releases/test/fh6-button-icons-fix-<version>-test-<plan>/` for test
+  builds and `releases/fh6-button-icons-fix-X.Y.Z/` for releases.
 - Legacy tools are local only and used for reference and in-game tests:
   - Build scripts in `_legacy/work/*.py` run with `.venv\Scripts\python`, which has
     Pillow, texture2ddecoder, pytest and ruff. `.venv` was created under the old folder
@@ -73,7 +80,8 @@
   were not decided in planning require asking the user before doing the affected part.
 - After implementing and technically validating a delivery:
   - Update the affected docs and record notable changes.
-  - Build the test executable in `releases/test/` (see Versioning).
+  - Build the test executable in its version folder under `releases/test/` (see
+    Versioning).
   - Present the final Milestone with its path, for the user's own validation, including
     checks on Windows and in the game when needed.
   - The plan is only complete after explicit acceptance of the Milestone.
@@ -220,6 +228,21 @@ The research behind these rules is in `docs/research-notes.md`; the process is i
   benefit.
 - Use comments to explain non-obvious decisions and context, not to repeat the code.
 
+## UI layout stability
+
+- Elements must not move while the player interacts. Changing the selection, the
+  state or a status must not shift other elements or change card heights when it can
+  be avoided.
+  - Put state tags and indicators in places that already have room, such as a card
+    header next to its label, instead of adding or removing a line.
+  - Give rows whose content comes and goes a fixed height, or reserve their space
+    (`Visibility.Hidden`, not `Collapsed`).
+  - Keep button labels short so that paired actions fit side by side. The status text
+    carries the details, such as the profile name.
+- When a layout change cannot avoid moving elements, say so when presenting it.
+- Check layout changes with screenshots of the states the change affects, at the default
+  window size, and compare the positions between them.
+
 ## Documentation, sources and governance
 
 - Update the directly affected documentation, and keep permanent technical knowledge
@@ -275,7 +298,7 @@ The research behind these rules is in `docs/research-notes.md`; the process is i
   Adding a wheel profile is a MINOR change.
 - Test builds for a Milestone do not reuse a published version. They use the next
   version with a `-test-<plan>` suffix, for example `0.2.0-test-004`, applied only to that
-  build, and go to `releases/test/`.
+  build, and go to `releases/test/fh6-button-icons-fix-<version>-test-<plan>/`.
 - Record notable changes in `CHANGELOG.md`, under `## [Unreleased]` while working.
 - Before the delivery commit, close the release as `## [version] - YYYY-MM-DD`, with the
   declared version and local date, newest first.
@@ -297,7 +320,7 @@ The research behind these rules is in `docs/research-notes.md`; the process is i
   release is published, after the user approves that publication. The approval is valid
   once and does not cover later pushes.
 - Do not ask the user whether to push; they decide when.
-- The repository is `github.com/marinsgabriel1997/fh6-wheel-icons`. The user creates it
+- The repository is `github.com/marinsgabriel1997/fh6-button-icons-fix`. The user creates it
   on GitHub before the first release.
 
 ## Publishing releases
@@ -305,20 +328,22 @@ The research behind these rules is in `docs/research-notes.md`; the process is i
 - Publish with the GitHub CLI (`gh`), and only versions already closed in
   `CHANGELOG.md`, from the delivery commit already on `origin/main`.
 - Tag the delivery commit with an annotated tag
-  (`git tag -a vX.Y.Z -m "fh6-wheel-icons X.Y.Z"`) and push it with
+  (`git tag -a vX.Y.Z -m "fh6-button-icons-fix X.Y.Z"`) and push it with
   `git push origin vX.Y.Z`. Published tags are never moved, deleted or reused; a mistake
   in a published version is fixed in a new version.
-- Build the release executable from the tagged commit with a clean working tree. Copy it
-  to `releases/` (ignored by git) as `fh6-wheel-icons-X.Y.Z-win-x64.zip`, with the exe
-  and the `profiles/` folder.
+- Build the release executable from the tagged commit with a clean working tree, straight
+  into `releases/fh6-button-icons-fix-X.Y.Z/` (ignored by git). The folder holds the exe
+  and the files shipped next to it (`profiles/`, `symbols/`, `catalog.json`).
+- GitHub needs a single file per asset, so the uploaded asset is that folder zipped as
+  `fh6-button-icons-fix-X.Y.Z-win-x64.zip`, created only for the upload.
 - Attach the executable and `SHA256SUMS.txt`, one `<sha256>  <file>` line per asset
   (`sha256sum` format).
-- Release title: `fh6-wheel-icons X.Y.Z`.
+- Release title: `fh6-button-icons-fix X.Y.Z`.
   - Notes: the content of the `## [X.Y.Z]` section of `CHANGELOG.md` without its heading.
   - When there is a previous tag, follow it with
-    `**Changes:** https://github.com/marinsgabriel1997/fh6-wheel-icons/compare/vPREVIOUS...vX.Y.Z`.
+    `**Changes:** https://github.com/marinsgabriel1997/fh6-button-icons-fix/compare/vPREVIOUS...vX.Y.Z`.
 - Create the release as a draft
-  (`gh release create vX.Y.Z <assets> --draft --verify-tag --title "fh6-wheel-icons X.Y.Z" --notes-file <notes>`),
+  (`gh release create vX.Y.Z <assets> --draft --verify-tag --title "fh6-button-icons-fix X.Y.Z" --notes-file <notes>`),
   show the link to the user, and publish only after acceptance with
   `gh release edit vX.Y.Z --draft=false --latest`.
 - Versions with a suffix (`-beta.1`, `-rc.1`) are published with `--prerelease` and
