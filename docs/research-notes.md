@@ -385,6 +385,17 @@ First tests on a Steam install: build 498592, all 24 languages installed, Logite
   - If not even one language fits, the install is refused before any file is touched.
 - **Result.** Tool 0.4.0-test-g923, G923 profile with its own icons, installed through
   Core: `UI.zip` 2,535,012 bytes, the game runs (90 s, then closed by the test).
+- **In game (2026-12-04, contributor's screenshot, tool 0.4.0-test-005, English).**
+  **Settings → Controls → Wheel** shows the G923 profile's own icons for buttons 1, 4,
+  5, 6, 7, 8 and 9 (A, Y, both paddles, Menu, View, RSB); the picture is
+  `docs/images/in-game-custom-icons.png`. So the Settings-list triggers and the replaced
+  textures work on the Steam build, with custom per-profile art.
+  - The icons' white edge blends into the list's white rows, as intended; it is meant
+    for dark backgrounds.
+  - The LB/RB lettering inside the paddle shapes is barely readable at this size; the
+    shape identifies the button.
+  - Not seen yet on Steam: prompts during play, the selected (dark) row, and the
+    appended textures of buttons 19–23.
 - **Open:** a more compact way to match the Settings texts (for example one
   substitution per language that reduces the text to the button number) would let every
   language fit. Not tried.

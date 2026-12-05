@@ -40,7 +40,7 @@ Ready-made mappings:
 | Wheel | Status |
 | --- | --- |
 | Logitech G29 (PC, PS4, PS5) | All 25 buttons and the D-pad, tested in game |
-| Logitech G923 (PC, Xbox One, Xbox Series X\|S) | 16 buttons and the D-pad, with icons drawn after the wheel's own buttons; not confirmed in game yet |
+| Logitech G923 (PC, Xbox One, Xbox Series X\|S) | 16 buttons and the D-pad, with icons drawn after the wheel's own buttons; the controls menu is confirmed in game on Steam |
 
 When the app sees your wheel connected, it selects it for you and tells you whether a
 mapping exists. Shared mappings are added to the next version for everyone.
@@ -55,7 +55,8 @@ mapping exists. Shared mappings are added to the next version for everyone.
 
 There is no installer, and you don't need to install anything else. It works on
 Windows 10 or 11 (64-bit) with Forza Horizon 6 from the Xbox app / Microsoft Store or
-from Steam (on Steam the patched game starts, but the icons are not confirmed in game yet).
+from Steam (on Steam the icons are confirmed in the controls menu; prompts during play
+are not confirmed yet).
 
 **Windows may warn you the first time** ("Windows protected your PC"), because the app is
 not digitally signed. Click **More info** and then **Run anyway**.
@@ -109,6 +110,13 @@ To remove a profile you made, select it and click **Delete** next to its credit 
 The built-in icons are the usual PlayStation and Xbox symbols. If a button on your wheel
 looks different, such as a shift paddle or a dial, a profile you made can show your own
 picture for it and carry your own name for it, such as "Left paddle".
+
+<p align="center">
+  <img src="docs/images/in-game-custom-icons.png" width="520" alt="Settings, Controls, Wheel in Forza Horizon 6 with a Logitech G923 and custom icons: the shift paddles, the View and Menu buttons and RSB are drawn in the shape they have on the wheel">
+</p>
+
+That is the Logitech G923 profile: the shift paddles, View, Menu and RSB are drawn in
+the shape they have on the wheel.
 
 1. After saving a new profile, click **Customize** on the **Profile saved** screen. For
    a profile you already have, select it and click **Customize** next to its credit

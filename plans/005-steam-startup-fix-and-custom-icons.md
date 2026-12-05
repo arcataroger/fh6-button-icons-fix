@@ -177,7 +177,9 @@ Test build: `releases/test/fh6-button-icons-fix-0.4.0-test-005/`.
       had reported "It launched this time" for an earlier same-size variant).
 - [ ] Gameplay and menu prompts show the G923 icons, including the white edge on dark
       backgrounds, at the small and the large size.
-- [ ] **Settings → Controls → Wheel** shows the icons in the game's language.
+- [x] **Settings → Controls → Wheel** shows the icons in the game's language
+      (2026-12-04, contributor's screenshot in English: A, Y, both paddles, Menu, View
+      and RSB; `docs/images/in-game-custom-icons.png`).
 - [ ] Buttons 19–23 (+, −, dial) show their icons on the Steam build.
 - [ ] **Customize** from the wheel card: choosing a picture, typing a name and "Use
       built-in" work, and no row moves while doing so.
