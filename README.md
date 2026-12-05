@@ -40,6 +40,7 @@ Ready-made mappings:
 | Wheel | Status |
 | --- | --- |
 | Logitech G29 (PC, PS4, PS5) | All 25 buttons and the D-pad, tested in game |
+| Logitech G923 (PC, Xbox One, Xbox Series X\|S) | 16 buttons and the D-pad, with icons drawn after the wheel's own buttons; not confirmed in game yet |
 
 When the app sees your wheel connected, it selects it for you and tells you whether a
 mapping exists. Shared mappings are added to the next version for everyone.
@@ -103,6 +104,32 @@ wheel model, the game version and the name you choose to be credited with.
 
 To remove a profile you made, select it and click **Delete** next to its credit line.
 
+## Make it look like your wheel
+
+The built-in icons are the usual PlayStation and Xbox symbols. If a button on your wheel
+looks different, such as a shift paddle or a dial, a profile you made can show your own
+picture for it and carry your own name for it, such as "Left paddle".
+
+1. After saving a new profile, click **Customize** on the **Profile saved** screen. For
+   a profile you already have, select it and click **Customize** next to its credit
+   line.
+
+   <img src="docs/images/customize-after-saving.png" width="460" alt="The Profile saved screen with the optional card Make it look like your wheel and its Customize button">
+
+   <img src="docs/images/customize-wheel-card.png" width="460" alt="The wheel card of a profile made on this PC, with the Customize link next to Delete and the wheel's own icons">
+
+2. For each button, click **Choose picture** and pick a PNG file, and type a name if you
+   want one. **Use built-in** puts the usual icon back.
+
+   <img src="docs/images/customize.png" width="520" alt="The Customize window: one row per button with its picture, a name box, Choose picture and Use built-in">
+
+3. Click **Done**, then **Install icons** to see the pictures in the game.
+
+A good picture has a transparent background, is 400×400 pixels and is drawn bold, because
+the game shows it at about 40 pixels. Give a dark button a light edge so it stays visible
+on the game's dark backgrounds. The names are only shown in the app; the game shows the
+pictures. Details are in [docs/profile-format.md](docs/profile-format.md#custom-icons-and-labels).
+
 ## Report a problem
 
 [Open a bug report](https://github.com/marinsgabriel1997/fh6-button-icons-fix/issues/new?template=bug-report.yml)
@@ -119,6 +146,10 @@ attach it, and it contains your folder paths, wheel and game version.
 - **Throttle, brake, clutch and steering stay as text.** The game has no art for them.
 - **Small menu icons may have slightly rough edges**, because of how the game draws
   small images.
+- **With many game languages installed, some may be left out of the controls menu.** The
+  game only starts when its UI archive keeps its exact size, so the app fits as many
+  languages as there is room for, yours first, and tells you which ones were left out.
+  In those languages the controls menu keeps the text; the prompts still show the icons.
 - **Game languages you install later** only get the icons in the controls menu after you
   install the icons again.
 

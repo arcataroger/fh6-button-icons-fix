@@ -142,9 +142,11 @@ The user here is the contributor.
 - [x] Tests, and the format doc.
 - Criterion: build and tests pass; the window opens from both places without errors in
   `logs\app.log`.
-- Result: met. The window was only smoke-tested through the log: no screenshots could be
-  taken in the session, so the layout check asked by `AGENTS.md` § UI layout stability
-  is left to the Milestone.
+- Result: met. The screens were rendered from the app's own code to images (wheel card,
+  Customize for an existing and for a new profile, the builder's saved page) and checked;
+  the pictures are in `docs/images/` and the README. After that check the icon tile was
+  made dark, so white edges show, and the name box lost its doubled padding. Clicking
+  through the window by hand is left to the Milestone.
 
 ## Phase 4 — Logitech G923 (Xbox) profile
 

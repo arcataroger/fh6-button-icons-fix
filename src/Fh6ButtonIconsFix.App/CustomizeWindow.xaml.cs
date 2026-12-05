@@ -64,12 +64,12 @@ public partial class CustomizeWindow : Window
         foreach (var width in new[] { new GridLength(64), new GridLength(150), new GridLength(1, GridUnitType.Star), GridLength.Auto, GridLength.Auto })
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = width });
 
-        // A light tile: black buttons would vanish on the dark window.
+        // A tile a little lighter than the game's dark backgrounds: dark buttons and light edges both show on it.
         var image = new Image { Width = 44, Height = 44 };
         RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
         var tile = new Border
         {
-            Width = 52, Height = 52, CornerRadius = new CornerRadius(8), Background = new SolidColorBrush(Color.FromRgb(0xC9, 0xCD, 0xD4)),
+            Width = 52, Height = 52, CornerRadius = new CornerRadius(8), Background = new SolidColorBrush(Color.FromRgb(0x3C, 0x3E, 0x46)),
             HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Child = image,
         };
         grid.Children.Add(tile);
@@ -85,7 +85,9 @@ public partial class CustomizeWindow : Window
         _initialNames[symbolId] = custom;
         var name = new TextBox
         {
-            Text = custom, MaxLength = ProfileLoader.MaxLabelLength, FontSize = 13.5, Padding = new Thickness(10, 6, 10, 6),
+            Text = custom, MaxLength = ProfileLoader.MaxLabelLength, FontSize = 13.5,
+            // The theme's text box applies its padding twice (border and content host), so this is half the wanted space.
+            Padding = new Thickness(5, 4, 5, 4),
             VerticalAlignment = VerticalAlignment.Center, ToolTip = $"Your name for this button, such as “Left paddle”. Empty keeps “{builtIn}”.",
         };
         System.Windows.Automation.AutomationProperties.SetName(name, $"Name of button {numbers}");
