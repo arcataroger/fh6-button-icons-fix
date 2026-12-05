@@ -54,7 +54,7 @@ mapping exists. Shared mappings are added to the next version for everyone.
 
 There is no installer, and you don't need to install anything else. It works on
 Windows 10 or 11 (64-bit) with Forza Horizon 6 from the Xbox app / Microsoft Store or
-from Steam (Steam is untested).
+from Steam (on Steam the patched game starts, but the icons are not confirmed in game yet).
 
 **Windows may warn you the first time** ("Windows protected your PC"), because the app is
 not digitally signed. Click **More info** and then **Run anyway**.
